@@ -24,14 +24,14 @@ First, I wrote a Python module that runs on each web server and parses the acces
 
 Once I know the state file and log file are in place, I open my state file to find the last known position recorded in the access-log that I read. This is where we'll pick up and begin reading from so we don't scan the entire access-log which can amount to many GB's in size.
 
-def check_state():
-    ''' Here we check the state on known logs and positions from last run '''
-    global logpos
-    with open(statefile,'r') as f:
-        lines = f.readlines()
-        for line in lines:
-            (slog,spos) = line.split(',')
-            logpos[slog]=spos   # build the hash of logs and positions
+    def check_state():
+        ''' Here we check the state on known logs and positions from last run '''
+        global logpos
+        with open(statefile,'r') as f:
+            lines = f.readlines()
+            for line in lines:
+               (slog,spos) = line.split(',')
+               logpos[slog]=spos   # build the hash of logs and positions
 
 The state file is simple and clean. It contains the name of the access-log we're working on and the last known file position. 
 
