@@ -14,7 +14,7 @@ After pulling in each type of metric by node, I run them through my class in the
 * Prior to being written to the .json files however, I extract the id and run that through a local sqlite3 db which maps id's to customer names. If the id is not in my local db, I look that up against our primary central database across the network then insert it for later use in my local sqlite3 db. This keeps my lookups fast. 
 * Write out the .json graph to my Ganglia Web Doc Root. These .json graphs then appear at the top of each node page showing the top5 requestors to each web server over the past 60 seconds. 
 
-Because we deal with many id's and customers, these mappings are stored in a central database. I figured it would be neat to replace a numeric id showing in my metric graphs with the actual customer name retrieved from the database by looking up the id. Once I have narrowed the top5 metrics by id, I call a local sqlite3 db to look up the mapping if I have it there.
+Because we deal with many id's and customers, these mappings are stored in a central database. I figured it would be neat to replace a numeric id showing in my metric graphs with the actual customer name retrieved from the database by looking up the id. Once I have narrowed the top5 metrics by id, I call a local sqlite3 db to look up the mapping if I have it there. I use a db connection library so logins are not visible here. 
 
         def check_local_db(self,app_id):
         ''' here we look up site name by app_id
