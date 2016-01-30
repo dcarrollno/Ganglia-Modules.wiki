@@ -36,7 +36,7 @@ Once I've reached the end of the access-log, I record the new end position and w
         fo.write(k+','+v+'\n')
     fo.close()
 
-While I would much prefer to have these metrics run as a DSO within Gmond however this particular module instead runs from a cron entry every 60 seconds. Because of this I use the gemetic.py program to send these metrics along for processing.  I also add the --dmax=120 option to set a lifetime of 2 minutes. More on this later. 
+While I would much prefer to have these metrics run as a DSO within Gmond this particular module instead runs from a cron entry every 60 seconds. Because of this I use the gemetic.py program to send these metrics along for processing.  I also add the --dmax=120 option to set a lifetime of 2 minutes. More on this later. 
 
 My module collects approximately 2 dozen metrics based upon the above description. I collect some non-dynamic metrics that I want to trend and not have change such as total number of :80 requests and :443 requests every 60 seconds.  For my dynamic metrics, I append these based upon type to lists within the metric module and sort the top5 by volume (number of requests) before sending along to Gmond. 
 
