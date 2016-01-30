@@ -27,7 +27,6 @@ Once I know the state file and log file are in place, I open my state file to fi
 def check_state():
     ''' Here we check the state on known logs and positions from last run '''
     global logpos
-
     with open(statefile,'r') as f:
         lines = f.readlines()
         for line in lines:
