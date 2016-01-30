@@ -47,4 +47,4 @@ Using the method above, the load on my web servers is minimal and I am not force
 
 Now that I have my means in place to deal with huge access-logs and keep state on where I last read, I can parse the info I need on each run, every 60 seconds and send this to Gmond.
 
-[Part III: Parse and Deliver](Parse and Deliver)
+[Part III: Parse and Deliver](Part III Parse and Deliver)
