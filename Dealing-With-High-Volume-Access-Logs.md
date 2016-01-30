@@ -23,9 +23,9 @@ Once I know the state file and log file are in place, I open my state file to fi
                (slog,spos) = line.split(',')
                logpos[slog]=spos   # build the hash of logs and positions
 
-The state file is simple and clean. It contains the name of the access-log we're working on and the last known file position. 
+The state file is simple and clean. It contains the name of the access-log we're working on and the last known file position, which changes every 60 seconds. 
 
-api-access.log,3487468935
+    api-access.log,3487468935
 
 We also need to account for log rotation which happens once a day when the access-log is rotated and a new one is created. When this happens our access-log goes to zero bytes and our recorded file position that we have in the state file is no longer valid. That position will exceed the length of the newly created file so if we find that has happened, we need to assume log rotation happened and wipe the file position from state.  
 
@@ -42,6 +42,8 @@ We also need to account for log rotation which happens once a day when the acces
                 pos = 0 # reset to beginning of new file. Probably logrotated since last run.
             f.seek(pos)
             logging.debug('INFO: Continuing to read using position %s' % pos)
+
+Using the method above, the load on my web servers is minimal and I am not forced to read access-logs into memory to deal with them as they keep growing in size. 
 
 Now that I have my means in place to deal with huge access-logs and keep state on where I last read, I can parse the info I need on each run, every 60 seconds and send this to Gmond.
 
