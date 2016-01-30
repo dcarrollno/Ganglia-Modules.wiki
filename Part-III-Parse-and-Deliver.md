@@ -40,4 +40,4 @@ While I would much prefer to have these metrics run as a DSO within Gmond this p
 
 My module collects approximately 2 dozen metrics based upon the above description. I collect some non-dynamic metrics that I want to trend and not have change such as total number of :80 requests and :443 requests every 60 seconds.  For my dynamic metrics, I append these based upon type to lists within the metric module and sort the top5 by volume (number of requests) before sending along to Gmond. 
 
-[Part IV: Dealing With Metric Overload](Dealing With Metric Overload)
+[Part IV: Dealing With Metric Overload](Part IV Dealing With Metric Overload)
