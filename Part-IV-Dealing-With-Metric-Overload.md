@@ -113,6 +113,8 @@ And, if my local lookup fails, I call a method in this class called lookup_appid
         print("Returning %s and %s from lookup_appid" % (custname,id))
         return(custname,id)
 
+With the id's now converted to actual customer names, I can begin building my .json files to create graphs that will live only 60 seconds. But first, let's look at an example of where I purge metrics. 
+
 In my purge method metrics older than 60 seconds are removed from /var/lib/ganglia/rrds using the Python os.path.abspath method. 
 
         def purge_metric(self,metric):
@@ -121,15 +123,19 @@ In my purge method metrics older than 60 seconds are removed from /var/lib/gangl
                 working metric directories. '''
 
             fullpath = os.path.abspath(metric)
+            MasDir = os.path.dirname(os.path.dirname(fullpath))     # gives is cluster path
+            SumDir = MasDir+'/__SummaryInfo__'+'/'+metric           # gives is path to metric in SummaryInfo
             # Here we need to remove __Summary_File/file too - need path set for this
             loglib(logfile,'INFO: Purging metric %s under purge_metric method' % fullpath)
             try:
                 os.remove(fullpath)
+                os.remove(SumDir)
                 loglib(logfile,'INFO: Metric %s successfully purged' % fullpath)
             except:
                 loglib(logfile,'WARN: Purge of metric %s encountered an error.' % fullpath)
                 retstatus = 'failed'
 
+We have to remove the expired metric from our list of metrics being passed between methods, remove the actually .rrd file in the node directory and remove the corresponding metric reference in the cluster __SummaryInfo__ directory. The above code does this. 
 
 
 [Part V: The Final Product](Part V The Final Product)
