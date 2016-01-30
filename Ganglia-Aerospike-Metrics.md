@@ -6,7 +6,7 @@ As there was no available community version of any Ganglia python DSO I decided 
 
 To use the metric drop the aerospike.pyconf into your /etc/ganglia/conf.d folder and copy the aerospike.py module into your Python Modules directory. The metric works off the asinfo utility and should work without issue. You will then, depending upon your configuration, begin reporting around 50 different metrics. 
 
-
+![Aerospike Metrics ](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/as_metrics.jpg)
 
 
 
