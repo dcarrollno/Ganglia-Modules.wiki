@@ -53,4 +53,3 @@ We also need to account for log rotation which happens once a day when the acces
             f.seek(pos)
             logging.debug('INFO: Continuing to read using position %s' % pos)
 
-
