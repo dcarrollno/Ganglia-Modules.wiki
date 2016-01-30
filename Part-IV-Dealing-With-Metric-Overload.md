@@ -95,9 +95,9 @@ And, if my local lookup fails, I call a method in this class called lookup_appid
 
         self.app_id = app_id
 
-        db = dbconfig('s-central','nan_central')
+        db = dbconfig('centraldb','central')
         cursor = db.cursor()
-        sql = "select id,name,parent_id from nan_central.destinations where id in (select app_id from nan_central.app_partitions where app_id = %s);"
+        sql = "select id,name,parent_id from central.lookups where id in (select app_id from central.app_ids where app_id = %s);"
         try:
             cursor.execute(sql,(self.app_id))
             result = cursor.fetchall()
@@ -110,8 +110,8 @@ And, if my local lookup fails, I call a method in this class called lookup_appid
             print("Error running mysql query")
         finally:
             db.close()
-        print("Returning %s and %s from lookup_appid" % (custname,shard))
-        return(custname,shard)
+        print("Returning %s and %s from lookup_appid" % (custname,id))
+        return(custname,id)
 
 In my purge method metrics older than 60 seconds are removed from /var/lib/ganglia/rrds using the Python os.path.abspath method. 
 
