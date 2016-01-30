@@ -14,6 +14,105 @@ After pulling in each type of metric by node, I run them through my class in the
 * Prior to being written to the .json files however, I extract the id and run that through a local sqlite3 db which maps id's to customer names. If the id is not in my local db, I look that up against our primary central database across the network then insert it for later use in my local sqlite3 db. This keeps my lookups fast. 
 * Write out the .json graph to my Ganglia Web Doc Root. These .json graphs then appear at the top of each node page showing the top5 requestors to each web server over the past 60 seconds. 
 
+Because we deal with many id's and customers, these mappings are stored in a central database. I figured it would be neat to replace a numeric id showing in my metric graphs with the actual customer name retrieved from the database by looking up the id. Once I have narrowed the top5 metrics by id, I call a local sqlite3 db to look up the mapping if I have it there.
+
+        def check_local_db(self,app_id):
+        ''' here we look up site name by app_id
+            checking our local sqlite db first '''
+        import sqlite3
+
+        self.app_id = app_id
+
+        db = sqlite3.connect('/usr/local/sbin/APPIDS.db')
+        cursor = db.cursor()
+        # Create table if not exists
+        cursor.execute('''CREATE TABLE IF NOT EXISTS appids
+            (APP_ID INT PRIMARY KEY UNIQUE NOT NULL,
+            CUSTNAME CHAR(50),
+            SHARD CHAR(10));''')
+        db.commit()
+        db.close()
+
+        # Query to see if app_id exists in our local db
+        #print("Trying to query for our app_id %s" % app_id)
+        try:
+            db = sqlite3.connect('/usr/local/sbin/APPIDS.db')
+            cursor = db.cursor()
+            cursor.execute("SELECT * FROM appids WHERE APP_ID = %s" % (self.app_id))
+            #db.commit
+            allrows = cursor.fetchall()
+            for row in allrows:
+                #print("record exists: %s" % row[0])
+                custname = row[1]
+                shard = row[2]
+                if custname is not 'None':
+                    return(custname) # return to first caller
+        except Exception as e:
+            db.rollback()
+            raise e
+        finally:
+            db.close()
+
+        # No record, so let's get one from central db
+        print("No record found locally, going to central db")
+        try:
+            (custname,shard) = self.lookup_appid(self.app_id)
+            print(self.app_id,custname,shard)
+        except:
+            print("Error querying or looking up against the central db in lookup_appid")
+            #custname = "Unknown"
+
+        # If we were successful getting the customer name, let's enter that locally
+        if custname:
+            print("Returned data, so inserting records")
+            print("Inserting: %s %s and %s into db" % (self.app_id,custname,shard))
+            try:
+                # If record does not exist, insert
+                db = sqlite3.connect('/usr/local/sbin/APPIDS.db')
+                cursor = db.cursor()
+                cursor.execute("INSERT INTO appids (APP_ID,CUSTNAME,SHARD) \
+                VALUES (?, ?, ?)",(self.app_id,custname,shard));
+                db.commit()
+            except Exception as e:
+                #db.rollback()
+                raise e
+            finally:
+                db.close()
+                return(custname)
+        else:
+            print("Error: Returned None and so skipping db insert locally for %s" %(self.app_id))
+            return(self.app_id)
+
+        # Catchall db close
+        db.close()
+
+And, if my local lookup fails, I call a method in this class called lookup_appid as seen in the above method. 
+
+        def lookup_appid(self,app_id):
+        sys.path.insert(0,'/usr/lib/ganglia/python_modules')
+        from nanglia import dbconfig
+        import MySQLdb
+
+        self.app_id = app_id
+
+        db = dbconfig('s-central','nan_central')
+        cursor = db.cursor()
+        sql = "select id,name,parent_id from nan_central.destinations where id in (select app_id from nan_central.app_partitions where app_id = %s);"
+        try:
+            cursor.execute(sql,(self.app_id))
+            result = cursor.fetchall()
+            print(result)  # Debug database returns - returns a tuple
+            for row in result:
+                app = row[0]
+                custname = row[1]
+                shard = row[2]
+        except:
+            print("Error running mysql query")
+        finally:
+            db.close()
+        print("Returning %s and %s from lookup_appid" % (custname,shard))
+        return(custname,shard)
+
 In my purge method metrics older than 60 seconds are removed from /var/lib/ganglia/rrds using the Python os.path.abspath method. 
 
         def purge_metric(self,metric):
