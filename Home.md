@@ -9,4 +9,4 @@ One primary issue one might face in my example is not within the ability to gath
 First to set the stage. I have high-volume web servers accepting connections from some of the biggest companies on the Internet. The requests include an id unique to each and this allows me to therefore track them. These requests may arrive over HTTP or HTTPS so I'd like to sort based upon that, as well. 
 
 
-[Dealing With High Volume Access-Logs](Part II: Dealing With High Volume Access-Logs)
+[Part II: Dealing With High Volume Access-Logs](Dealing With High Volume Access-Logs)
