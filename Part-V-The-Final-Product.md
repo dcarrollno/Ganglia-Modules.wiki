@@ -8,4 +8,6 @@ I have also applied this in similar cases to track current swap activity, curren
 
 So, while it may be a bit "hacky" to run dynamic metrics that provide LINUX "top-like" views, it is definitely possible and works well. 
 
+Below one can see an example metric. Here I have blanked out the customer names but as you can see the dynamic nature of the metric works. Every 60 seconds the customer names refresh depending upon volume and the values tell me how many requests per customer occurred over the past 60 seconds. 
+
 ![Dynamic Metric ](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/dyn_metrics.jpg)
