@@ -14,4 +14,23 @@ After pulling in each type of metric by node, I run them through my class in the
 * Prior to being written to the .json files however, I extract the id and run that through a local sqlite3 db which maps id's to customer names. If the id is not in my local db, I look that up against our primary central database across the network then insert it for later use in my local sqlite3 db. This keeps my lookups fast. 
 * Write out the .json graph to my Ganglia Web Doc Root. These .json graphs then appear at the top of each node page showing the top5 requestors to each web server over the past 60 seconds. 
 
+In my purge method metrics older than 60 seconds are removed from /var/lib/ganglia/rrds using the Python os.path.abspath method. 
+
+        def purge_metric(self,metric):
+            ''' Here we take metrics that are considered
+                expired and remove them from the Ganglia
+                working metric directories. '''
+
+            fullpath = os.path.abspath(metric)
+            # Here we need to remove __Summary_File/file too - need path set for this
+            loglib(logfile,'INFO: Purging metric %s under purge_metric method' % fullpath)
+            try:
+                os.remove(fullpath)
+                loglib(logfile,'INFO: Metric %s successfully purged' % fullpath)
+            except:
+                loglib(logfile,'WARN: Purge of metric %s encountered an error.' % fullpath)
+                retstatus = 'failed'
+
+
+
 [Part V: The Final Product](The Final Product)
