@@ -22,5 +22,18 @@ I call that function within my while loop:
             if ':80' in line_dict['proto']:
                 http_count += 1
 
-As I move through the lines in the access-log I increment counts for :443 (HTTPS) requests, and using nested conditionals look for specific types of traffic I am interested, incrementing counters for those and recorded the id's I am looking for. 
+As I move through the lines in the access-log I increment counts for :443 (HTTPS) requests, and using nested conditionals look for specific types of traffic I am interested, incrementing counters for those and recorded the id's I am looking for. Again, just providing some snippet examples here to make the point. 
 
+Once I've reached the end of the access-log, I record the new end position and write that to the state file. 
+
+    newpos = f.tell()
+    logging.debug('INFO: Last position for %s was: %d' % (eachlog,pos))
+    logging.debug('INFO: Current position for %s is: %d' % (eachlog,newpos))
+    logpos[eachlog]=newpos      # update the new position
+    # Write to statefile for next run
+    for k,v in logpos.items():
+        v = str(v)
+        fo.write(k+','+v+'\n')
+    fo.close()
+
+While I would much prefer to have these metrics run as a DSO within Gmond this particular module instead runs from a cron entry every 60 seconds. Because of this I use the 
