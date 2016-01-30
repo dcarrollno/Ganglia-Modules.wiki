@@ -17,4 +17,4 @@ The steps to tackle this challenge were:
 * On my Ganglia Web system produce dynamic .json files based upon my changing metrics every 60 seconds to build dynamic graphs.
 
 
-[Part II: Dealing With High Volume Access-Logs](Dealing With High Volume Access-Logs)
+[Part II: Dealing With High Volume Access-Logs](Part II: Dealing With High Volume Access-Logs)
