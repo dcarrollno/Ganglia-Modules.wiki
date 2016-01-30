@@ -1,3 +1,3 @@
-**Useful Dev-Ops Topics**
+**Useful Sys-Ops/Dev-Ops Topics**
 
-* [Ganglia Dynamic Metrics ](Part I Ganglia Dynamic Metrics)
+* [Part I Ganglia Dynamic Metrics ](Ganglia Dynamic Metrics)
