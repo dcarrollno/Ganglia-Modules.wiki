@@ -6,3 +6,4 @@ This gives some of my Ganglia graphs a more "UNIX Top" like feel and increases t
 
 I have also applied this in similar cases to track current swap activity, current I/O reads/writes, and current memory usage.  
 
+So, while it may be a bit "hacky" to run dynamic metrics that provide LINUX "top-like" views, it is definitely possible and works well. 
