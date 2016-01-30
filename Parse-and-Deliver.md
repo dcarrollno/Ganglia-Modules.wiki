@@ -2,7 +2,7 @@
 
 I won't go into how I parse the access-log other than to briefly describe a few points. This should be easy for anyone to apply in their own manner to suit their needs. 
 
-To recap, in the previous section we opened our local state file and read in the last recorded log position. We then opened the access-log, ran a seek to that position and we're ready to begin reading. Running a typical while loop I begin reading in lines and adding these to a hash where I can quickly sort from. I create a quick function for this purpose.
+To recap, in the previous section we opened our local state file and read in the last recorded log position. We then opened the access-log, ran a seek to that position and we're ready to begin reading. Running a typical while loop I begin reading in lines and adding these to a hash where I can quickly sort from. I created a quick function for this purpose.
 
     def dictify_logline(line):
     ''' We are interested in this:
