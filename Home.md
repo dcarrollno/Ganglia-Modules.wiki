@@ -53,3 +53,4 @@ We also need to account for log rotation which happens once a day when the acces
             f.seek(pos)
             logging.debug('INFO: Continuing to read using position %s' % pos)
 
+Now that I have my means in place to deal with huge access-logs and keep state on where I last read, I can parse the info I need on each run, every 60 seconds and send this to Gmond. 
