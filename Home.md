@@ -6,4 +6,4 @@
 * [Ganglia PageSpeed Metrics](https://github.com/dcarrollno/Ganglia-Modules/tree/master/PageSpeed)
 * [Ganglia Redis Metrics](https://github.com/dcarrollno/Ganglia-Modules/tree/master/Redis)
 * [Ganglia Vsftpd Metrics](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Vsftpd-Metrics)
-* [Ganglia Apache Traffic Server Metrics](https://github.com/dcarrollno/Ganglia-Modules/tree/master/Apache_Traffic_Server)
+* [Ganglia Apache Traffic Server Metrics](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Apache-Traffic-Server-Metrics)
