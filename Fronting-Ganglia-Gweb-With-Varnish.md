@@ -3,3 +3,6 @@ Over time as I have added hundreds and thousands of metrics to my Ganglia platfo
 
 (more on this topic later)
 
+![Varnish CPU](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/varnish_cpu.jpg)
+
+![Varnish CPU](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/varnish_hit_rate.jpg)
