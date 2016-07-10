@@ -7,3 +7,5 @@ As one can see below, my Gweb platform was running pretty hot during business ho
 
 Varnish hit rates also appear healthy and once I dropped cookies in the replies back to clients, my hit rate soared. 
 ![Varnish CPU](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/varnish_hit_rate.jpg)
+
+(more on this topic later) 
