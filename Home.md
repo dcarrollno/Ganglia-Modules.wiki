@@ -2,4 +2,7 @@
 **Useful Ganglia Topics**
 
 ***
-[Ganglia](http://ganglia.info) is an open source trending platform that is highly customizable and adaptable to any environment. There are plenty of resources on the web covering how to set up and work with Ganglia so I won't cover as much of that here but I do share some interesting ways I use Ganglia. See the side menu for topics. 
+[Ganglia](http://ganglia.info) is an open source trending platform that is highly customizable and adaptable to any environment. There are plenty of resources on the web covering how to set up and work with Ganglia so I won't cover as much of that here but I do share some interesting ways I use Ganglia. 
+
+The side menu provides a list of topics including a few of the many metric modules I have written as well as some add-on's I have done to improve performance and a section on how to make Ganglia do something it really wasn't designed to do - Dynamic Metrics. Ganglia is a trending platform helping administrators and engineers review metrics over time but this platform can also be useful for something closer to "real-time" metrics vs. trending for short-term snapshot information. I provide some examples here as well.   
+
