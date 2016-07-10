@@ -4,7 +4,7 @@ Home
 Metric Modules
 * Apache Traffic Server
 * Redis
-* Aerospike 
+* [Aerospike](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Aerospike-Metrics) 
 * PageSpeed
 
 Dynamic Graphs
