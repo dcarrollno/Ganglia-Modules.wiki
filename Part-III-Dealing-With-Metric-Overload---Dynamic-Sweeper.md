@@ -171,7 +171,7 @@ The Redis method looked something like:
 
 Either option proved quick and efficient - just a matter of preference. About 5 minutes after writing in the Redis method and supporting code I was up and running. Over time my Redis keystone began filling up with the id to customer name mappings. 
 
-![Redis AppId Keys](redis_appid)
+![Redis Ids](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/redis_appid.jpg
 
 With the id's now converted to actual customer names, I can begin building my .json files to create graphs that will live only 60 seconds. But first, let's look at an example of where I purge metrics. 
 
