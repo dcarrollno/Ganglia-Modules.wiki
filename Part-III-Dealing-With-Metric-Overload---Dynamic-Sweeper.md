@@ -115,6 +115,14 @@ And, if my local lookup fails, I call a method in this class called lookup_appid
         print("Returning %s and %s from lookup_appid" % (custname,id))
         return(custname,id)
 
+The sqlite solution worked very well - never had an issue and it was quite fast. However, as I tinkered I decided to employ Redis to achieve the same thing - very fast lookups by id. To accomplish this I added a method to check my local Redis instance for the result and if not found, call the central database and insert the result - identical flow to the sqlite option, though far less coding, it turned out. 
+
+I began by adding a variable option in DynamicGraph to support either Sqlite or Redis.
+
+    # Cache engine can be 'redis' or 'sqllite'
+    cache_engine = 'redis'
+
+
 With the id's now converted to actual customer names, I can begin building my .json files to create graphs that will live only 60 seconds. But first, let's look at an example of where I purge metrics. 
 
 In my purge method metrics older than 60 seconds are removed from /var/lib/ganglia/rrds using the Python os.path.abspath method. 
