@@ -8,4 +8,10 @@ In another example I have farms of web servers that handle a billion hits a day 
 
 One primary issue one might face in my example is not within the ability to gather the metrics, but in fact in displaying those metrics. I am not dealing with a small set number of customers or endpoints so as I identify connecting sources and pump those along with the number of "connections" into my Ganglia instance, I quickly find that hundreds or maybe thousands of .rrd files and therefore metric graphs are being created. Not only does this get quickly messy, it can make my dynamically drawn node pages take an eternity to draw and load. No, this is not ideal at all. In addition, I have to scour thousands of metric graphs to find the top 5 by volume manually. There must be a better way.  Turns out, if you are "hacky" there is. As with anything, there are probably many ways to accomplish this but this article describes how I have it working. It requires some unconventional approaches to Ganglia and running jobs local to your Ganglia Web system to handle killing off .rrd files and producing dynamic .json files for graphs. 
 
+What began as a fun challenge resulted over time in a very useful extension of Ganglia for my business. The solution eventually came to consist of:
+
+* A sending program on each web server that gathered metrics from log files in near real time
+* A program called DynamicGraph that sweeps my rrd tree for metrics, aging them out as I define.
+* A local Sqlite db later replaced by Redis to cache required information 
+
 [Part II: Dealing With High Volume Access-Logs](Part II Dealing With High Volume Access-Logs)
