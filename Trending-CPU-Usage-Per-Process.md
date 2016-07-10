@@ -3,4 +3,6 @@ Just like trending memory in use over time, it is also valuable to trend CPU usa
 
 Below is a screenshot from our Gmetad/Gweb collector showing CPU usage over time.
 
+(more on this metric later)  
+
 ![CPU in use by process](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/proccpu.jpg)
