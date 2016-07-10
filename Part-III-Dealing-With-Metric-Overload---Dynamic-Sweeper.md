@@ -169,7 +169,7 @@ The Redis method looked something like:
                 #print("Error: Returned None and so skipping db insert locally for %s" %(self.app_id))
                 return(self.app_id)
 
-Either option proved quick and efficient - just a matter of preference. About 5 minutes after writing in the Redis method and supporting code I was up and running. Over time my Redis keystone began filling up with the id to customer name mappings. 
+Either option proved quick and efficient - just a matter of preference. About 5 minutes after writing in the Redis method and supporting code I was up and running. Over time my Redis keystore began filling up with the id to customer name mappings. 
 
 ![Redis Ids](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/redis_appid.jpg)
 
