@@ -1,4 +1,4 @@
-### Dynamic Metrics Example: Top API Clients By Volume
+### Dynamic Metrics Example: Top API Connections By Volume
 
 First to set the stage. I have high-volume farms of web servers accepting connections from some of the biggest companies on the Internet. The requests include an id unique to each and this allows me to therefore track them. These requests may arrive over HTTP or HTTPS so I'd like to sort based upon that, as well. In fact, I actually have dozens of metrics that trend by protocol, top customer by volume, types of connections and much more but we'll keep this simple for our example here. 
 
