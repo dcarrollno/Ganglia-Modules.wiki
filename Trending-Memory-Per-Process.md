@@ -3,3 +3,4 @@ I like to trend everything I can about systems. Trending the VmRss size per proc
 
 (more later on this topic) 
 
+![Trending Memory Per Process](procmem.jpg)
