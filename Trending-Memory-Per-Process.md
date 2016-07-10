@@ -3,4 +3,4 @@ I like to trend everything I can about systems. Trending the VmRss size per proc
 
 (more later on this topic) 
 
-![Trending Memory Per Process](procmem.jpg)
+![Trending Memory Per Process](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/procmem.jpg)
