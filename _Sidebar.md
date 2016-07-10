@@ -5,7 +5,7 @@
   * Multithreading metrics
 
 **Dynamic Graphs**
-  * [Overview](https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-I-Ganglia-Dynamic-Metrics%3F)
+  * [Overview](https://github.com/dcarrollno/Ganglia-Modules/wiki/Overview:-Ganglia-Dynamic-Metrics%3F)
   * [Example: Top API Clients By Traffic](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Dynamic-Metrics:-Part-I---Top-API-Connections-by-Volume)
   * Dynamic Metric Sweeper Daemon
 
