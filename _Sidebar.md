@@ -2,7 +2,7 @@
 **Improving Gweb and Gmond Performance**  
   * Ram Disk
   * Varnish Caching
-  * Multithreading metrics
+  * [Multithreading Metric Modules](https://github.com/dcarrollno/Ganglia-Modules/wiki/Multithreaded-Metrics)
 
 **Dynamic Graphs**
   * [Overview](https://github.com/dcarrollno/Ganglia-Modules/wiki/Overview:-Ganglia-Dynamic-Metrics%3F)
