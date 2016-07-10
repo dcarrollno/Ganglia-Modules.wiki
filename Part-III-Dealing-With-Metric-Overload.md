@@ -10,9 +10,9 @@ It helps greatly if you use a naming system for any dynamic metrics, given you w
 
 After pulling in each type of metric by node, I run them through my class in the following workflow: 
 
-* Check each metric using rrdtool info and if the last update is older than 60 (secs) purge that metric by calling os.remove on the actual .rrd file as well as purging it from the working list. This handles ensures that at any given time I have no more than 5-10 metrics per 60 seconds. 
-* Surviving metrics are then checked for last ds and that value is assigned to the metric as a key. 
-* Surviving metrics are then sent for sorting from greatest to lowest value in the dict. These are returned to my create_json() which does an re.sub on a pre-built .json template. 
+* Check each metric using rrdtool info and if the last update is older than 60 (secs) purge that metric by calling os.remove on the actual .rrd file as well as purging it from the working list. This ensures that at any given time I have no more than 5-10 metrics per 60 seconds. 
+* Surviving metrics are then checked for last ds and that value is assigned to the metric as a value. 
+* Surviving metrics are then sent for sorting from greatest to lowest value in the dict. These are returned to my create_json method which does an re.sub on a pre-built .json template. 
 * Prior to being written to the .json files however, I extract the id and run that through a local sqlite3 db which maps id's to customer names. If the id is not in my local db, I look that up against our primary central database across the network then insert it for later use in my local sqlite3 db. This keeps my lookups fast. 
 * Write out the .json graph to my Ganglia Web Doc Root. These .json graphs then appear at the top of each node page showing the top5 requestors to each web server over the past 60 seconds. 
 
