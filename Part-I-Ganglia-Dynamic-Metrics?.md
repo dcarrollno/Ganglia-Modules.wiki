@@ -14,4 +14,4 @@ What began as a fun challenge resulted over time in a very useful extension of G
 * A program called DynamicGraph that sweeps my rrd tree for metrics, aging them out as I define.
 * A local Sqlite db later replaced by Redis to cache required information 
 
-[Part II: Dealing With High Volume Access-Logs](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Dynamic-Metrics:-Part-I---Top-API-Connections-by-Volume)
+[Part II: Dealing With High Volume Access-Logs](https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-II-Dealing-With-High-Volume-Access-Logs)
