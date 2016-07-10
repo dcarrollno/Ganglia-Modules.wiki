@@ -1,7 +1,7 @@
 **[Home](https://github.com/dcarrollno/Ganglia-Modules/wiki)**  
 **Improving Gweb and Gmond Performance**  
   * Ram Disk
-  * Varnish Caching
+  * [Varnish Caching](https://github.com/dcarrollno/Ganglia-Modules/wiki/Fronting-Ganglia-Gweb-With-Varnish)
   * [Multithreading Metric Modules](https://github.com/dcarrollno/Ganglia-Modules/wiki/Multithreaded-Metrics)
 
 **Dynamic Graphs**
