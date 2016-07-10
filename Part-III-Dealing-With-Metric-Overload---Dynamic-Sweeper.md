@@ -169,6 +169,9 @@ The Redis method looked something like:
                 #print("Error: Returned None and so skipping db insert locally for %s" %(self.app_id))
                 return(self.app_id)
 
+Either option proved quick and efficient - just a matter of preference. About 5 minutes after writing in the Redis method and supporting code I was up and running. Over time my Redis keystone began filling up with the id to customer name mappings. 
+
+![Redis AppId Keys](redis_appid)
 
 With the id's now converted to actual customer names, I can begin building my .json files to create graphs that will live only 60 seconds. But first, let's look at an example of where I purge metrics. 
 
