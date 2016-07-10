@@ -119,7 +119,7 @@ The sqlite solution worked very well - never had an issue and it was quite fast.
 
 I began by adding a variable option in DynamicGraph to support either Sqlite or Redis.
 
-    # Cache engine can be 'redis' or 'sqllite'
+    # Cache engine can be 'redis' or 'sqlite'
     cache_engine = 'redis'
 
 The Redis method looked something like:
