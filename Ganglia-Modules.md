@@ -1,1 +1,0 @@
-https://github.com/dcarrollno/Ganglia-Modules/wiki
