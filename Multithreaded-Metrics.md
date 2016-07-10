@@ -1,0 +1,6 @@
+### Multithreading Python Metrics
+As it turns out, more complicated metric modules or those that depend upon polling information that may not be available as quickly as Gmond needs it, present a problem.  One example of this occurred as I was polling SNMP values from load balancers via an SNMP proxy system. After marking my new SNMP module live, I noticed not only was it not creating .rrd files, but it also, when loaded, began blocking other metrics from reporting. The latter issue was the big hint to myself that perhaps I have a blocking issue.
+
+After testing the metric module by hand, then verifying it worked using well-known Ganglia testing methods, I still had mixed results in getting my .rrd files created and graphs drawn. With everything showing it indeed should be working I decided to refactor the module code a bit to create a list of the OIDs to walk, then use the Python Threading module to farm these calls out, thinking perhaps then Gmond won't be blocked and I'd have better results. It worked. By making modules that depend upon gathering metric info from sources that may not respond as quickly as need be multithreaded, everything returned to normal.  
+
+If you find that you have a module and you suspect it is a blocking issue, try refactoring your module to be multithreaded. 
