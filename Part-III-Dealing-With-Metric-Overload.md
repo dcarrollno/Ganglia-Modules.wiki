@@ -138,4 +138,4 @@ In my purge method metrics older than 60 seconds are removed from /var/lib/gangl
 We have to remove the expired metric from our list of metrics being passed between methods, remove the actually .rrd file in the node directory and remove the corresponding metric reference in the cluster __SummaryInfo__ directory. The above code does this. 
 
 
-[Part V: The Final Product](Part V The Final Product)
+[Part IV: The Final Product](Part IV The Final Product)
