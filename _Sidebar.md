@@ -1,15 +1,15 @@
-Home  
-Improving Gweb and Gmond Performance  
+**Home**  
+**Improving Gweb and Gmond Performance**  
   * Ram Disk
   * Varnish Caching
   * Multithreading metrics
 
-Dynamic Graphs
+**Dynamic Graphs**
   * Overview
   * Example: Top API Clients by Traffic
   * Dynamic Metric Sweeper Daemon
 
-Metric Modules
+**Metric Modules**
   * [Apache Traffic Server](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Apache-Traffic-Server-Metrics)
   * [Redis](https://github.com/dcarrollno/Ganglia-Modules/tree/master/Redis)
   * [Aerospike](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Aerospike-Metrics) 
