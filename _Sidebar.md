@@ -1,10 +1,10 @@
 Home
-* Improving Gweb and Gmond Performance
+Improving Gweb and Gmond Performance
   * Ram Disk
   * Varnish Caching
   * Multithreading metrics
 
-* Dynamic Graphs
+Dynamic Graphs
   * Overview
   * Example: Top API Clients by Traffic
   * Dynamic Metric Sweeper Daemon
