@@ -1,8 +1,8 @@
 Home
 * Improving Gweb and Gmond Performance
-** Ram Disk
-** Varnish Caching
-** Multithreading metrics
+  * Ram Disk
+  * Varnish Caching
+  * Multithreading metrics
 
 Dynamic Graphs
 * Overview
