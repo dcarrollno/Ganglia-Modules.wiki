@@ -122,6 +122,53 @@ I began by adding a variable option in DynamicGraph to support either Sqlite or 
     # Cache engine can be 'redis' or 'sqllite'
     cache_engine = 'redis'
 
+The Redis method looked something like:
+
+    def check_redis(self,app_id):
+        '''here we check our local redis cache for
+           app_id to name mappings and return to create_json '''
+
+        import redis
+
+        self.app_id = app_id
+
+        r = redis.Redis(
+            host='localhost',
+            port=6379,
+            password='nwredis')
+
+        if r.exists(app_id):
+            custname = r.get(app_id)
+            return(custname)
+
+        else:
+            # Key not found, cache miss
+
+            # No record, so let's get one from s-central
+            #print("No record found locally, going to s-central")
+            try:
+                (custname,shard) = self.lookup_appid(self.app_id)
+                #print(self.app_id,custname,shard)
+            except:
+                #print("Error querying or looking up against s-central in lookup_appid")
+                loglib(logfile,"ERROR: Error querying s-central for %s" % self.app_id)
+                #custname = "Unknown"
+
+            # If we were successful getting the customer name, let's enter that locally
+            if custname:
+                #print("Returned data, so inserting records")
+                #print("Inserting: %s %s and %s into redis cache" % (self.app_id,custname,shard))
+                try:
+                    # If record does not exist, insert
+                    r.set(app_id,custname)
+                except Exception as e:
+                    raise e
+                finally:
+                    return(custname)
+            else:
+                #print("Error: Returned None and so skipping db insert locally for %s" %(self.app_id))
+                return(self.app_id)
+
 
 With the id's now converted to actual customer names, I can begin building my .json files to create graphs that will live only 60 seconds. But first, let's look at an example of where I purge metrics. 
 
