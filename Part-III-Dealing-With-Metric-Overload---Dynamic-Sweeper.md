@@ -1,10 +1,10 @@
 **Dealing With Metric Overload**
 
-So now our various web servers are sending along five metrics every 60 seconds. These metrics are accumulating in the form of many .rrd files since each one is a uniquely named metric based upon our id we discussed earlier. This isn't scalable due to the number of potential id's we process. We need to accomplish two things initially. First we need to get the sheer number of these metrics under control by purging any that are older than 60 seconds (because we only care about the metrics received within the last 60 seconds) and second we need to dynamically generate .json files based upon only these most recent and valid metrics, every 60 seconds. The .json created will build node level graphs showing the current top 5 metrics. These will be rebuilt dynamically every 60 seconds so we always only see the most current info. In a sense, we ignore the regular Ganglia metric graphs displayed lower on each node page and really focus only upon the header son-built graphs near the top of the node page. 
+So now our various web servers are sending along five metrics every 60 seconds. These metrics are accumulating in the form of many .rrd files since each one is a uniquely named metric based upon our id we discussed earlier. This isn't scalable due to the number of potential id's we process. We need to accomplish two things initially. First, we need to get the sheer number of these metrics under control by purging any that are older than 60 seconds (because we only care about the metrics received within the last 60 seconds) and second we need to dynamically generate .json files based upon only these most recent and valid metrics, every 60 seconds. The .json created will build node level graphs showing the current top 5 metrics. These will be rebuilt dynamically every 60 seconds so we always only see the most current info. In a sense, we ignore the regular Ganglia metric graphs displayed lower on each node page and really focus only upon the header son-built graphs near the top of the node page. 
 
 To manage my dynamic graphs I wrote a program called DynamicGraph. This contains several classes to handle the purging, building of graphs and some other neat features. 
 
-DynamicGraph started off run from cron every 60 seconds but later evolved into a demonized program started from init but the run time is the same - every 60 seconds DynamicGraph sweeps my rrd tree for the clusters containing the dynamic metrics, checks the rrd timestamps, purges any older than a specific time and builds new json dynamic graphs under /var/www/html/ganglia/graph.d to display in near real-time. 
+DynamicGraph started off being run from cron every 60 seconds but later evolved into a demonized program started from init but the run time is the same - every 60 seconds. DynamicGraph sweeps my rrd tree for the clusters containing the dynamic metrics, checks the rrd timestamps, purges any older than a specific time and builds new json dynamic graphs under /var/www/html/ganglia/graph.d to display in near real-time. 
 
 It helps greatly if you use a naming system for any dynamic metrics, given you will be working with them. For example all metrics in this example are prefixed api_top5_ and classed by type (http, https etc..) followed by the id I assigned and finally the .rrd suffix. In this manner I dict up clusters, nodes within clusters and metrics within nodes so I can create class objects from these in my program. 
 
@@ -175,7 +175,7 @@ Either option proved quick and efficient - just a matter of preference. About 5 
 
 With the id's now converted to actual customer names, I can begin building my .json files to create graphs that will live only 60 seconds. But first, let's look at an example of where I purge metrics. 
 
-In my purge method metrics older than 60 seconds are removed from /var/lib/ganglia/rrds using the Python os.path.abspath method. 
+In my purge method, metrics older than 60 seconds are removed from /var/lib/ganglia/rrds using the Python os.path.abspath method. 
 
         def purge_metric(self,metric):
             ''' Here we take metrics that are considered
@@ -183,8 +183,8 @@ In my purge method metrics older than 60 seconds are removed from /var/lib/gangl
                 working metric directories. '''
 
             fullpath = os.path.abspath(metric)
-            MasDir = os.path.dirname(os.path.dirname(fullpath))     # gives is cluster path
-            SumDir = MasDir+'/__SummaryInfo__'+'/'+metric           # gives is path to metric in SummaryInfo
+            MasDir = os.path.dirname(os.path.dirname(fullpath))     # gives us cluster path
+            SumDir = MasDir+'/__SummaryInfo__'+'/'+metric           # gives us path to metric in SummaryInfo
             # Here we need to remove __Summary_File/file too - need path set for this
             loglib(logfile,'INFO: Purging metric %s under purge_metric method' % fullpath)
             try:
@@ -195,7 +195,7 @@ In my purge method metrics older than 60 seconds are removed from /var/lib/gangl
                 loglib(logfile,'WARN: Purge of metric %s encountered an error.' % fullpath)
                 retstatus = 'failed'
 
-We have to remove the expired metric from our list of metrics being passed between methods, remove the actually .rrd file in the node directory and remove the corresponding metric reference in the cluster __SummaryInfo__ directory. The above code does this. 
+We have to remove the expired metric from our list of metrics being passed between methods, remove the actual .rrd file in the node directory and remove the corresponding metric reference in the cluster __SummaryInfo__ directory. The above code does this. 
 
 
 [Part IV: The Final Product](Part IV The Final Product)
