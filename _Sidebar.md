@@ -3,7 +3,7 @@ Home
 
 Metric Modules
 * [Apache Traffic Server](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Apache-Traffic-Server-Metrics)
-* Redis
+* [Redis](https://github.com/dcarrollno/Ganglia-Modules/tree/master/Redis)
 * [Aerospike](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Aerospike-Metrics) 
 * [PageSpeed](https://github.com/dcarrollno/Ganglia-Modules/tree/master/PageSpeed)
 
