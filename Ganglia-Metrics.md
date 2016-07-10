@@ -1,1 +1,1 @@
-![vsftpd ganglia metric ](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/vsftp.jpg)### Ganglia Metrics
+![generic ganglia metric ](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/ganglia_main.jpg)### Ganglia Metrics
