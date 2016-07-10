@@ -135,7 +135,7 @@ The Redis method looked something like:
         r = redis.Redis(
             host='localhost',
             port=6379,
-            password='nwredis')
+            password='############')
 
         if r.exists(app_id):
             custname = r.get(app_id)
