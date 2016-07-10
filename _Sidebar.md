@@ -15,5 +15,5 @@
   * [Aerospike](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Aerospike-Metrics) 
   * [PageSpeed](https://github.com/dcarrollno/Ganglia-Modules/tree/master/PageSpeed)
   * [VsFTPD](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Vsftpd-Metrics)
-  * Trending Memory Per Process
+  * [Trending Memory Per Process](https://github.com/dcarrollno/Ganglia-Modules/wiki/Trending-Memory-Per-Process) 
   * Trending CPU Per Process
