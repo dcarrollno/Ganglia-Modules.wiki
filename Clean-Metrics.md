@@ -4,7 +4,7 @@ Often, as systems change, apps may move, or conditions change whereby existing G
 
 As I began working with dynamic metrics that were maintained by my DynamicGraph sweeper, I figured I needed a housekeeping program to search for and sweep old metric files as well. In one case we maintain a farm of servers running AI programs that generate metrics. Over time we began moving those AI jobs around which left metrics orphaned and cluttered. I then decided to write clean_metrics - a Python program to search out and destroy metric files older than a defined age. 
 
-The clean_metrics program takes a command line argument when run manually or from cron. The arguments currently accept passing a specific cluster to scan for expired metrics, scanning all metrics for all clusters or running in test mode. 
+The clean_metrics program takes a command line argument when run manually or from cron. The arguments currently accept passing a specific cluster to scan for expired metrics, scanning all metrics for all clusters or running in test mode. It logs metrics that it did clean to a log, nicely formatted which then is parsed by a Ganglia metric each night that to tally the number of metrics cleaned daily. 
 
 After accepting command line arguments to clean our cluster holding the AI apps, we:
 
@@ -123,4 +123,7 @@ and of course we purge the metric in the purge_metric function:
 
         return(retval)
 
+Given I have metrics that are short-lived, though ones I do not consider "dynamic" this solution works very well.  DynamicGraph handles specifically targeted dynamic metrics every 60 seconds (or as defined by config) and clean_metrics handles metrics once per day. (Processes that move from machine to machine but that we like to trend at least during that day)   
+
+How could this be improved further?  I would likely consider maturing this to become part of my DynamicGraph module or perhaps at the least add a capability to define conditions in a config file and keep it as a separate job. 
 
