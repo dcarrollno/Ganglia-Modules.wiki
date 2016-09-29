@@ -55,6 +55,7 @@ def clean_all(expire,RRDDIR,Prefix):
 
 The shellquote function filters out and corrects any odd-named metrics.  
 
+
 def shellquote(s):
     ''' Here we handle metric filenames that contain spaces and escape them as needed. '''
 
