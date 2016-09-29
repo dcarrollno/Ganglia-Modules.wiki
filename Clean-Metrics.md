@@ -22,19 +22,19 @@ After accepting command line arguments to clean our cluster holding the AI apps,
 
 Notice I set an expire time of one day, so any metric older than one day will be purged. We pass this to a function clean_all, which will handle the options and set up multiprocessing to handle the I/O operations involved with checking the metric age and removing as needed. 
 
-def clean_all(expire,RRDDIR,Prefix):
+    def clean_all(expire,RRDDIR,Prefix):
 
-    global curdir
-    #RRDDIR = '/var/lib/ganglia/rrds'
-    #expire = '86400'    # seconds to hold metric. For all we hold one day
+        global curdir
+        #RRDDIR = '/var/lib/ganglia/rrds'
+        #expire = '86400'    # seconds to hold metric. For all we hold one day
 
-    clusters = [x for x in os.listdir(RRDDIR) if not x.startswith('__Summary') ]
-    for i in clusters:
-        Nodes = os.listdir(RRDDIR+'/'+i)
-        for n in Nodes:
-            os.chdir(RRDDIR+'/'+i+'/'+n)
-            curdir = RRDDIR+'/'+i+'/'+n
-            metrics = [x for x in os.listdir(RRDDIR+'/'+i+'/'+n)]
+        clusters = [x for x in os.listdir(RRDDIR) if not x.startswith('__Summary') ]
+        for i in clusters:
+            Nodes = os.listdir(RRDDIR+'/'+i)
+            for n in Nodes:
+                os.chdir(RRDDIR+'/'+i+'/'+n)
+                curdir = RRDDIR+'/'+i+'/'+n
+                metrics = [x for x in os.listdir(RRDDIR+'/'+i+'/'+n)]
 
             ''' The following is non-multiprocessor code and now outdated
             for m in metrics:
@@ -56,44 +56,44 @@ def clean_all(expire,RRDDIR,Prefix):
 The shellquote function filters out and corrects any odd-named metrics.  
 
 
-def shellquote(s):
-    ''' Here we handle metric filenames that contain spaces and escape them as needed. '''
+    def shellquote(s):
+        ''' Here we handle metric filenames that contain spaces and escape them as needed. '''
 
-    print 'This job running as child process id: ', os.getpid()
-    #loglib(logfile,'INFO: This job running as child process id: %s' % os.getpid())
+        print 'This job running as child process id: ', os.getpid()
+        #loglib(logfile,'INFO: This job running as child process id: %s' % os.getpid())
 
-    if (' ' in s):
-        s =  "'" + s.replace("'", "'\\''") + "'"
+        if (' ' in s):
+            s =  "'" + s.replace("'", "'\\''") + "'"
 
-    check_time(s,curdir,expire)
+        check_time(s,curdir,expire)
 
-    return()
+        return()
 
 We then call the check_time function 
 
 
-def check_time(metric,curdir,expire='86400'):
-    ''' Here we check the rrd last update for expiration '''
+    def check_time(metric,curdir,expire='86400'):
+        ''' Here we check the rrd last update for expiration '''
 
-    expire = int(expire)
+        expire = int(expire)
 
-    print("Checking metric %s in %s with an expiration of %s" % (metric,curdir,expire))
-    lastupdate = ' | grep "last_update"'
-    checklast = '/usr/bin/rrdtool info '+ metric + lastupdate
+        print("Checking metric %s in %s with an expiration of %s" % (metric,curdir,expire))
+        lastupdate = ' | grep "last_update"'
+        checklast = '/usr/bin/rrdtool info '+ metric + lastupdate
 
-    try:
-        p0 = Popen(checklast, shell=True, stdin=PIPE, stdout=PIPE, stderr=STDOUT, close_fds=True)
-        output0 = p0.stdout.read()
-    except:
-        print("Error: Unable to run rrdtool to check last update under check_time.")
-        loglib(logfile,"WARN: Metric %s in %s failed to be read for timestamp." % (metric,curdir))
+        try:
+            p0 = Popen(checklast, shell=True, stdin=PIPE, stdout=PIPE, stderr=STDOUT, close_fds=True)
+            output0 = p0.stdout.read()
+        except:
+            print("Error: Unable to run rrdtool to check last update under check_time.")
+            loglib(logfile,"WARN: Metric %s in %s failed to be read for timestamp." % (metric,curdir))
 
-    if output0:
-        (lastvaldef,lastval) = output0.split('=')
-        lastval = float(lastval)
-        diffit = now - lastval
-        diffit = int(diffit)
-        print( "%s and %s" % (diffit,expire))
+        if output0:
+            (lastvaldef,lastval) = output0.split('=')
+            lastval = float(lastval)
+            diffit = now - lastval
+            diffit = int(diffit)
+            print( "%s and %s" % (diffit,expire))
 
         if diffit > expire:     # We hold metrics for 1 day unless updated
             print("Metric %s in %s is older than one day" % (metric,curdir))
@@ -109,18 +109,18 @@ def check_time(metric,curdir,expire='86400'):
 
 and of course we purge the metric in the purge_metric function:
 
-def purge_metric(metric):
-    ''' Here we purge the given metric '''
+   def purge_metric(metric):
+        ''' Here we purge the given metric '''
 
-    try:
-        os.remove(metric)
-        print("INFO: Removing metric %s" % metric)
-        loglib(logfile,"INFO: Removing metric %s" % metric)
-        retval = 0
-    except:
-        print("ERROR: Unable to remove %s." % metric)
-        loglib(logfile,'ERROR: Unable to remove metric %s.' % metric)
+        try:
+            os.remove(metric)
+            print("INFO: Removing metric %s" % metric)
+            loglib(logfile,"INFO: Removing metric %s" % metric)
+            retval = 0
+        except:
+            print("ERROR: Unable to remove %s." % metric)
+            loglib(logfile,'ERROR: Unable to remove metric %s.' % metric)
 
-    return(retval)
+        return(retval)
 
 
