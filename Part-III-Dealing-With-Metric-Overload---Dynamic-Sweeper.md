@@ -200,4 +200,4 @@ In my purge method, metrics older than 60 seconds are removed from /var/lib/gang
 We have to remove the expired metric from our list of metrics being passed between methods, remove the actual .rrd file in the node directory and remove the corresponding metric reference in the cluster __SummaryInfo__ directory. The above code does this. 
 
 
-[Part IV: The Final Product](Part IV The Final Product)
+[Part IV: DynamicGraph Configuration](https://github.com/dcarrollno/Ganglia-Modules/wiki/DynamicGraph-Config)
