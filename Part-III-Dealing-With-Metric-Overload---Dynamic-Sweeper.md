@@ -13,10 +13,12 @@ After pulling in each type of metric by node, I run them through my class in the
 * Check each metric using rrdtool info and if the last update is older than 60 (secs) purge that metric by calling os.remove on the actual .rrd file as well as purging it from the working list. This ensures that at any given time I have no more than 5-10 metrics per 60 seconds. 
 * Surviving metrics are then checked for last ds and that value is assigned to the metric as a value. 
 * Surviving metrics are then sent for sorting from greatest to lowest value in the dict. These are returned to my create_json method which does an re.sub on a pre-built .json template. 
-* Prior to being written to the .json files however, I extract the id and run that through a local sqlite3 db which maps id's to customer names. If the id is not in my local db, I look that up against our primary central database across the network then insert it for later use in my local sqlite3 db. This keeps my lookups fast. 
+* Prior to being written to the .json files however, I extract the id and run that through a local Redis db which maps id's to customer names. If the id is not in my local db, I look that up against our primary central database across the network then insert it for later use in my local Redis db. This keeps my lookups fast. 
 * Write out the .json graph to my Ganglia web doc root. These .json graphs then appear at the top of each node page showing the top5 requestors to each web server over the past 60 seconds. 
 
-Because we deal with many id's and customers, these mappings are stored in a central database. I figured it would be neat to replace a numeric id showing in my metric graphs with the actual customer name retrieved from the database by looking up the id. Once I have narrowed the top5 metrics by id, I call a local sqlite3 db to look up the mapping if I have it there. I use a db connection library so logins are not visible here. 
+Because we deal with many id's and customers, these mappings are stored in a central database. I figured it would be neat to replace a numeric id showing in my metric graphs with the actual customer name retrieved from the database by looking up the id. Once I have narrowed the top5 metrics by id, I call a local Redis db to look up the mapping if I have it there. I use a db connection library so logins are not visible here. 
+
+(Note this section is for using sqlite3, now outdated. I've since moved to using Redis)  
 
         def check_local_db(self,app_id):
         ''' here we look up site name by app_id
@@ -36,7 +38,7 @@ Because we deal with many id's and customers, these mappings are stored in a cen
         db.close()
 
         # Query to see if app_id exists in our local db
-        #print("Trying to query for our app_id %s" % app_id)
+        #print("Trying to query for our app_id %s" % app_id)   # DEBUG
         try:
             db = sqlite3.connect('/usr/local/sbin/APPIDS.db')
             cursor = db.cursor()
