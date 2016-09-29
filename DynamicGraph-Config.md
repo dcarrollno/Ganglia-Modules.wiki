@@ -65,4 +65,4 @@ In the above config, we have globals that are self-explanatory. The metrics conf
 
 Because each cluster contains a number of nodes, which then contain a number of metrics, we create instance objects in DynamicGraph defined as node_metric under each cluster. So instance objects would exist for say webserver101_api_top5_http_events and so on.  
 
-https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-V-The-Final-Product
+[Final Product] (https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-V-The-Final-Product)
