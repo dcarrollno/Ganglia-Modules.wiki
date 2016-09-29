@@ -7,7 +7,7 @@
 **Dynamic Graphs**
   * [Overview](https://github.com/dcarrollno/Ganglia-Modules/wiki/Overview:-Ganglia-Dynamic-Metrics%3F)
   * [Example: Top API Clients By Traffic](https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-I-Dealing-With-High-Volume-Access-Logs)
-  * [Dynamic Metric Sweeper](https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-III-Dealing-With-Metric-Overload---Dynamic-Sweeper)
+  * [Dynamic Metric Sweeper](https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-I-Dealing-With-High-Volume-Access-Logs)
   * [Managing Metric Graphs](https://github.com/dcarrollno/Ganglia-Modules/wiki/Clean-Metrics)
 
 **Metric Modules**
