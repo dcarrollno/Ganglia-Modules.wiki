@@ -127,4 +127,6 @@ Given I have metrics that are short-lived, though ones I do not consider "dynami
 
 ![clean_metrics](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/clean_metrics.jpg)
 
+The above graph shows the system self-managing metrics I no longer care about. In this manner I can track the number of metrics being purged and watch for abnormalities. 
+
 How could this be improved further?  I would likely consider maturing this to become part of my DynamicGraph module or perhaps at the least add a capability to define conditions in a config file and keep it as a separate job. 
