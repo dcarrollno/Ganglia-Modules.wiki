@@ -9,9 +9,9 @@ To recap, in the previous section we opened our local state file and read in the
         /request_type.php?app_id=19124&type=visit&name=landing '''
         split_line = line.split()
         return { 'proto' : split_line[0],
-            'remote_ip' : split_line[1],
-            'app_id' : split_line[5],
-            }
+                 'remote_ip' : split_line[1],
+                 'app_id' : split_line[5],
+               }
 
 I call that function within my while loop:
 
@@ -22,7 +22,7 @@ I call that function within my while loop:
             if ':80' in line_dict['proto']:
                 http_count += 1
 
-As I move through the lines in the access-log I increment counts for :443 (HTTPS) requests, and using nested conditionals look for specific types of traffic I am interested, incrementing counters for those and recorded the id's I am looking for. Again, just providing some snippet examples here to make the point. 
+As I move through the lines in the access-log I increment counts for :443 (HTTPS) requests, and using nested conditionals look for specific types of traffic that interests me, incrementing counters for those and recording the id's I am looking for. Again, just providing some snippet examples here to make the point. 
 
 Once I've reached the end of the access-log, I record the new end position and write that to the state file. 
 
