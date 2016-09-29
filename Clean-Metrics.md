@@ -95,15 +95,15 @@ We then call the check_time function
             diffit = int(diffit)
             print( "%s and %s" % (diffit,expire))
 
-        if diffit > expire:     # We hold metrics for 1 day unless updated
-            print("Metric %s in %s is older than one day" % (metric,curdir))
-            loglib(logfile,"INFO: Metric %s in %s expired per diffit" % (metric,curdir))
-            fullpath_metric = curdir+'/'+metric
-            purge_metric(fullpath_metric)
+            if diffit > expire:     # We hold metrics for 1 day unless updated
+                print("Metric %s in %s is older than one day" % (metric,curdir))
+                loglib(logfile,"INFO: Metric %s in %s expired per diffit" % (metric,curdir))
+                fullpath_metric = curdir+'/'+metric
+                purge_metric(fullpath_metric)
+            else:
+                next
         else:
-            next
-    else:
-        print("Error: No result returned from rrdtool info check for metric %s" % metric)
+            print("Error: No result returned from rrdtool info check for metric %s" % metric)
 
     return()
 
