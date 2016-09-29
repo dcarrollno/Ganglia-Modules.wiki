@@ -14,4 +14,6 @@ What began as a fun challenge resulted over time in a very useful extension of G
 * A program called DynamicGraph that sweeps my rrd tree for metrics, aging them out as I define.
 * A local Sqlite db later replaced by Redis to cache required information 
 
+This post offers some hints about how I went about tweaking Ganglia to offer more for my team than trending. I include some code snippets but leave to the reader to create their own solution.
+
 [Part I: Dealing With High Volume Access-Logs](https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-I-Dealing-With-High-Volume-Access-Logs)
