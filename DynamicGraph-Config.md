@@ -63,3 +63,4 @@ I opted to add a configuration file to my DynamicGraph program to more easily al
 
 In the above config, we have globals that are self-explanatory. The metrics configuration section is key. Here, we prefix with a cluster name (The cluster containing the metrics we want to sweep and is an exact match with what we would find in /var/lib/ganglia/rrds/CLUSTER_API_CHI01, for example.  The actual metrics we want to define as being dynamic are then listed, comma-separated and targeted by DynamicGraph to work with.  
 
+Because each cluster contains a number of nodes, which then contain a number of metrics, we create instance objects in DynamicGraph defined as node_metric under each cluster. So instance objects would exist for say webserver101_api_top5_http_events and so on.  
