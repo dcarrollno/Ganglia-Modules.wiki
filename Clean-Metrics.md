@@ -125,5 +125,6 @@ and of course we purge the metric in the purge_metric function:
 
 Given I have metrics that are short-lived, though ones I do not consider "dynamic" this solution works very well.  DynamicGraph handles specifically targeted dynamic metrics every 60 seconds (or as defined by config) and clean_metrics handles metrics once per day. (Processes that move from machine to machine but that we like to trend at least during that day)   
 
-How could this be improved further?  I would likely consider maturing this to become part of my DynamicGraph module or perhaps at the least add a capability to define conditions in a config file and keep it as a separate job. 
+![clean_metrics](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/clean_metrics.jpg)
 
+How could this be improved further?  I would likely consider maturing this to become part of my DynamicGraph module or perhaps at the least add a capability to define conditions in a config file and keep it as a separate job. 
