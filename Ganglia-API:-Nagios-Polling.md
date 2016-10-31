@@ -44,33 +44,56 @@ The request is quite simple. The node and get_metric tags are required. Behind e
 
 We next need a class to handle the incoming requests and dispatch those to retrieve the metric values. This class is as follows:
 
+    class GetMetric(object):
+        ''' Responsible for getting the requested Ganglia
+            metric last val '''
+
+        def locate_file(self,node,file):
+            ''' Here we need to find where the metric lives in the Ganglia
+                tree. '''
+
+            rootDir = '/var/lib/ganglia/rrds/'
+
+            for dirName, subdirList, fileList in os.walk(rootDir):
+
+                if node in subdirList or node+'.nanigans.com' in subdirList:
+		    #loglib(logfile,"Node %s found in dirName %s" % (node,dirName))
+                    metric = [i for i in os.listdir(dirName+'/'+node) if i == file]
+                    #loglib(logfile,"Metric match %s" % metric)
+                    location = os.path.abspath(dirName+'/'+node+'/')
+                    #loglib(logfile,'Path is %s' % location)
+
+            return(location)
+
+
         def GET(self,node='None',req='None'):
-        ''' pass metric req list to get_metric_value '''
+            ''' pass metric req list to get_metric_value '''
 
-        self.metric_list = []
+            self.metric_list = []
 
-        self.node = node
-        self.req = req+'.rrd'
+            self.node = node
+            self.req = req+'.rrd'
 
-        self.fullPath = self.locate_file(self.node,self.req)
-        loglib(logfile,'REQUEST: request for metric %s on node %s' % (self.req,self.node))
+            self.fullPath = self.locate_file(self.node,self.req)
+            loglib(logfile,'REQUEST: request for metric %s on node %s' % (self.req,self.node))
 
-        self.metric_list.append(self.req)
+            self.metric_list.append(self.req)
 
-        #loglib(logfile,'Appending %s to metric_list' % self.req)
-        #loglib(logfile,'Sending %s and %s to gmv' % (self.fullPath,self.metric_list))
+            #loglib(logfile,'Appending %s to metric_list' % self.req)
+            #loglib(logfile,'Sending %s and %s to gmv' % (self.fullPath,self.metric_list))
 
-        ans = gmv.GetMetricValue(self.fullPath,self.metric_list)
+            ans = gmv.GetMetricValue(self.fullPath,self.metric_list)
 
-        try:
-            for k,v in ans.to_sort.items():
-                #print k,v
-                loglib(logfile,"RESPONSE: returning value of %s for metric %s" % (k,v))
-        except Exception as e:
-            print(e)
-            loglib(logfile,"ERROR: Error thrown was %s" % e)
-            return("No Data Returned")
+            try:
+                for k,v in ans.to_sort.items():
+                    #print k,v
+                    loglib(logfile,"RESPONSE: returning value of %s for metric %s" % (k,v))
+            except Exception as e:
+                print(e)
+                loglib(logfile,"ERROR: Error thrown was %s" % e)
+                return("No Data Returned")
 
-        return(v)
-   
+            return(v)
+    
+Before explaining the above, I should mention again that I am calling other classes or functions I have written in this package and outside the scope of this module. One is loglib which handles all of my logging needs. Another is GetMetricValue- a class that pulls metric data from RRDs.        
    
