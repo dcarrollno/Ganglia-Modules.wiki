@@ -12,3 +12,29 @@ The web server consists of a few functions and a few classes responsible for lau
 
 >The Server
 
+To begin I started with a simple class to instantiate the web server. (complete with debug code) 
+
+    class GangliaRest(object):
+    ''' Here we prime the web api to accept specific requests for
+        metrics. Requests must match the urls section '''
+
+    def __init__(self,host='0.0.0.0',port=8653):
+
+        self.host = host
+        self.port = port
+
+
+        # Specific requets assigned to class
+
+        urls = ( '/node/(.*)/get_metric/(.*)', 'GetMetric',
+                 '/test(.*)', 'Test' )
+
+        app = web.application(urls,globals())
+        web.httpserver.runsimple(app.wsgifunc(), (host,port))
+
+        loglib(logfile,"INFO: Started GangliaRest on IP %s and port %s" % (self.host,self.port))
+
+    def printit(self):
+
+        print("Listening on %s with port %s" % (self.host,self.port))
+
