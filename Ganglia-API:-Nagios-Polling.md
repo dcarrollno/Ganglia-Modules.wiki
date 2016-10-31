@@ -38,6 +38,6 @@ To begin I started with a simple class to instantiate the web server. (complete 
         print("Listening on %s with port %s" % (self.host,self.port))
 
 
-In the above, we create a web server on port 8659 by default. We then define our URL parameters, which are very specific. We want to keep things as simple as can be. I figured in this test case we would have client scripts request metrics by passing a URL request that looked like: http://<name of my Ganglia Gweb/node/<name of node>/get_metric/<name of metric requested>
+In the above, we create a web server listening on port 8659 by default. We then define our URL parameters, which are very specific. We want to keep things as simple as can be. I figured in this test case we would have client scripts request metrics by passing a URL request that looked like: http://<name of my Ganglia Gweb/node/<name of node>/get_metric/<name of metric requested>  So a properly formatted request for the one minute load metric on a system named web1 against my Gweb system named Gweb, would simply appear as: http://gweb/node/web1/get_metric/load_one
 
 The request is quite simple. The node and get_metric tags are required. Behind each of these would be the obvious. The node parameter would be the name of a node on our network that I wanted a metric from, and the get_metric parameter would include a defined Ganglia metric, that is easily obtained from looking at the Ganglia web interface. 
