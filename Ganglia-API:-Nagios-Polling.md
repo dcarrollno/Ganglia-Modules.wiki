@@ -57,7 +57,6 @@ We next need a class to handle the incoming requests and dispatch those to retri
             for dirName, subdirList, fileList in os.walk(rootDir):
 
                 if node in subdirList or node+'.nanigans.com' in subdirList:
-		    #loglib(logfile,"Node %s found in dirName %s" % (node,dirName))
                     metric = [i for i in os.listdir(dirName+'/'+node) if i == file]
                     #loglib(logfile,"Metric match %s" % metric)
                     location = os.path.abspath(dirName+'/'+node+'/')
