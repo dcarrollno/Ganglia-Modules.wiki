@@ -11,6 +11,10 @@
   * [DynamicGraph - Add A Config File] (https://github.com/dcarrollno/Ganglia-Modules/wiki/DynamicGraph-Config)
   * [Managing Metric Graphs](https://github.com/dcarrollno/Ganglia-Modules/wiki/Clean-Metrics)
 
+**Ganglia API**
+  * [Overview]
+  * [Example: Nagios Polling of Ganglia Metrics]
+  * [Proof of Concept]
 **Metric Modules**
   * [Apache Traffic Server](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Apache-Traffic-Server-Metrics)
   * [Redis](https://github.com/dcarrollno/Ganglia-Modules/tree/master/Redis)
