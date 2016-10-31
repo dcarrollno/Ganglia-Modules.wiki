@@ -12,7 +12,7 @@
   * [Managing Metric Graphs](https://github.com/dcarrollno/Ganglia-Modules/wiki/Clean-Metrics)
 
 **Ganglia API**
-  * [Example: Nagios Polling]
+  * [Nagios Polling]
 
 **Metric Modules**
   * [Apache Traffic Server](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Apache-Traffic-Server-Metrics)
