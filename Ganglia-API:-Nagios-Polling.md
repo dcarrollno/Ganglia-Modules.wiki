@@ -94,5 +94,21 @@ We next need a class to handle the incoming requests and dispatch those to retri
 
             return(v)
     
-Before explaining the above, I should mention again that I am calling other classes or functions I have written in this package and outside the scope of this module. One is loglib which handles all of my logging needs. Another is GetMetricValue- a class that pulls metric data from RRDs.        
+Before explaining the above, I should mention again that I am calling other classes or functions I have written in this package and outside the scope of this module. One is loglib which handles all of my logging needs. Another is GetMetricValue- a class that pulls metric data from RRDs.   
+
+This class contains two methods. The locate_file method will search the rrd tree looking for the metric file in question. The GET method is used by web.py and handles the incoming request. We start with the latter. 
+
+Under the GET method, we accept two attributes - node and req, which map to node and get_metric that were passed in.  We append the .rrd suffix to the request so our load_one metric passed in will now be assigned as load_one.rrd.  With this information, we call the locate_file method passing in these attributes to search.
+
+Under the locate_file method we take in the node name and metric.rrd and walk the OS under the defined rootDir for the metric in question. As you probably are aware, the Ganglia metric tree is organized by cluster then node, then metric file.  So we need to match on our node as we search directories, and once located, match on a metric file. I left some debugging in place during testing to watch the search progress. 
+
+Once the metric has been located, it is returned to the GET method but now is a full path to that file. The next step may appear a bit odd as I append that information to a list. The reason for this is my class that pulls metric values (last_ds) from metric files using rrdtool, accepts lists of metrics from other programs I use so in keeping with that standard I just pass in a list here.  
+
+I get an instance (ans) of my GetMetricValue class, which then locates the metric, pulls the value and returns it in a dict. Again, my other programs that use this class require dicts as results, so we'll keep that standard here. Once the dict is returned, I search that and if there are no results or if there was an error, I expose that error. (note this could be handled better, but will save for later)  The final return statement returns the value back to the web server.  
+
+That's basically it. The above works great. We expose any metric within our many thousands of Ganglia metrics across hundreds of systems, on demand. The SysAdmins can create scripts as needed to work with this, create Nagios plug-ins that fire simple CURL requests and alert or not, or many other possibilities.  
+
+I finished off the above with a proper chkconfig-formatted init script and we have a working API to our Ganglia metric store. 
+
+   
    
