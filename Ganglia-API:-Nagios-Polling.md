@@ -15,8 +15,8 @@ The web server consists of a few functions and a few classes responsible for lau
 To begin I started with a simple class to instantiate the web server. (complete with debug code) 
 
     class GangliaRest(object):
-    ''' Here we prime the web api to accept specific requests for
-        metrics. Requests must match the urls section '''
+        ''' Here we prime the web api to accept specific requests for
+            metrics. Requests must match the urls section '''
 
     def __init__(self,host='0.0.0.0',port=8659):
 
@@ -40,4 +40,37 @@ To begin I started with a simple class to instantiate the web server. (complete 
 
 In the above, we create a web server listening on port 8659 by default. We then define our URL parameters, which are very specific. We want to keep things as simple as can be. I figured in this test case we would have client scripts request metrics by passing a URL request that looked like: http://<name of my Ganglia Gweb/node/<name of node>/get_metric/<name of metric requested>  So a properly formatted request for the one minute load metric on a system named web1 against my Gweb system named Gweb, would simply appear as: http://gweb/node/web1/get_metric/load_one
 
-The request is quite simple. The node and get_metric tags are required. Behind each of these would be the obvious. The node parameter would be the name of a node on our network that I wanted a metric from, and the get_metric parameter would include a defined Ganglia metric, that is easily obtained from looking at the Ganglia web interface. 
+The request is quite simple. The node and get_metric tags are required. Behind each of these would be the obvious. The node parameter would be the name of a node on our network that I wanted a metric from, and the get_metric parameter would include a defined Ganglia metric, that is easily obtained from looking at the Ganglia web interface. The return result should simply be the metric value, nothing more.
+
+We next need a class to handle the incoming requests and dispatch those to retrieve the metric values. This class is as follows:
+
+        def GET(self,node='None',req='None'):
+        ''' pass metric req list to get_metric_value '''
+
+        self.metric_list = []
+
+        self.node = node
+        self.req = req+'.rrd'
+
+        self.fullPath = self.locate_file(self.node,self.req)
+        loglib(logfile,'REQUEST: request for metric %s on node %s' % (self.req,self.node))
+
+        self.metric_list.append(self.req)
+
+        #loglib(logfile,'Appending %s to metric_list' % self.req)
+        #loglib(logfile,'Sending %s and %s to gmv' % (self.fullPath,self.metric_list))
+
+        ans = gmv.GetMetricValue(self.fullPath,self.metric_list)
+
+        try:
+            for k,v in ans.to_sort.items():
+                #print k,v
+                loglib(logfile,"RESPONSE: returning value of %s for metric %s" % (k,v))
+        except Exception as e:
+            print(e)
+            loglib(logfile,"ERROR: Error thrown was %s" % e)
+            return("No Data Returned")
+
+        return(v)
+   
+   
