@@ -111,4 +111,5 @@ That's basically it. The above works great. We expose any metric within our many
 I finished off the above with a proper chkconfig-formatted init script and we have a working API to our Ganglia metric store. 
 
    
+Download this module and init script [here]. (https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest)
    
