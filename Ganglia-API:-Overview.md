@@ -4,4 +4,3 @@ Ganglia is great for trending metrics over time but with a little creativity one
 
 The idea was to create a web-based interface that was exceedingly simple to use, handled properly formatted requests and returned data with no frills. This would provide a multi-use scenario and allow for more customization over time.
 
-To read about this implementation, check out part 2.
