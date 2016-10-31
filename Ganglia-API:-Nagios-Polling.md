@@ -110,6 +110,7 @@ That's basically it. The above works great. We expose any metric within our many
 
 I finished off the above with a proper chkconfig-formatted init script and we have a working API to our Ganglia metric store. 
 
+It should be fairly easy for you to create a class or function to grep for the last_ds value for any metric file passed in.
    
 Download this module and init script [here](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest)
    
