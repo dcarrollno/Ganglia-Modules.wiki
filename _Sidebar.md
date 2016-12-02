@@ -13,6 +13,7 @@
 
 **Ganglia API**
   * [Nagios Polling](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-API:-Nagios-Polling)
+  * [Nagios Polling: Improve Performance](https://github.com/dcarrollno/Ganglia-Modules/wiki/Nagios-Polling-Part-2)
 
 **Metric Modules**
   * [Apache Traffic Server](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Apache-Traffic-Server-Metrics)
