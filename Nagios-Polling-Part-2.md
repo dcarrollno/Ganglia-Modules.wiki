@@ -35,11 +35,11 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
                 loglib(self.logfile,"CACHE HIT: Redis: returning %s in Check_Redis_GangliaRest:redis_lookup" % self.location)
                 return(self.location)
 
-	    else:
-	        ''' location not found in cache, find in filesystem and load into cache
+            else:
+                ''' location not found in cache, find in filesystem and load into cache
                     to improve lookup performance for API requests '''
-	        try:
-	            for dirName, subdirList, fileList in os.walk(self.rootDir):
+                try:
+                    for dirName, subdirList, fileList in os.walk(self.rootDir):
                         for host in subdirList:
 			    ''' We have to account for hosts that were named fqdn
 			        or simply by hostname, or we will fail to locate '''
