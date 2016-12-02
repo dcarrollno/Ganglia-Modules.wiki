@@ -71,7 +71,7 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
 
 As one can see in the above code, this class takes the hostname that was passed in on the initial HTTP request, checks the local Redis cache for a key matching that, if found, returns the location of that host within the rrd tree and if fails, scans the filesystem for that directory location, inserts it into Redis for one day, and returns the location back to the main program.  
 
-To recap, when a request arrives that appears as:  http://<my gweb:8659/node/<hostname>/get_metric/load_one we want to take the hostname passed in and locate that buried under /var/lib/ganglia/rrds. As we have hundreds of systems across dozens of clusters, it can take dozens of scans to locate the actual host directory, which we then search all metric files therein to locate the desired metric passed in. So, we employ Redis to house locations in a k,v manner that looks like:
+To recap, when a request arrives that appears as:  http://<my gweb>:8659/node/<hostname>/get_metric/load_one we want to take the hostname passed in and locate that buried under /var/lib/ganglia/rrds. As we have hundreds of systems across dozens of clusters, it can take dozens of scans to locate the actual host directory, which we then search all metric files therein to locate the desired metric passed in. So, we employ Redis to house locations in a k,v manner that looks like:
 
 k=webapp1 v='/var/lib/ganglia/rrds/webapp_cluster/'
 
