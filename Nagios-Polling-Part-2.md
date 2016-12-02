@@ -57,12 +57,12 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
 
                                 except:
                                     loglib(self.logfile,"ERROR: Error writing to Redis under Check_Redis_GangliaRest:redis_lookup")
-                                exit(1)
+                                    exit(1)
 
-		            else:
-			        #loglib(self.logfile,"ERROR: Unable to find requested host in rrdtree under Check_Redis_GangliaRest:redis_lookup")
-			        continue  # we don't want to log every miss
+		                else:
+			            #loglib(self.logfile,"ERROR: Unable to find requested host in rrdtree under Check_Redis_GangliaRest:redis_lookup")
+			            continue  # we don't want to log every miss
 
 
-                except:
-	            loglib(self.logfile,"ERROR: Unable to find or write to Redis requested host in rrdtree under Check_Redis_GangliaRest:redis_lookup")
+                    except:
+	                loglib(self.logfile,"ERROR: Unable to find or write to Redis requested host in rrdtree under Check_Redis_GangliaRest:redis_lookup")
