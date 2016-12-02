@@ -50,14 +50,14 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
          
                                 ''' Now we need to add to our Redis cache with a TTL of one day
                                     to account for transitory systems like VM's that spin down '''
-			        try:
-			            #print("Setting key for %s and val %s" % (self.hostname,self.location))
-			            r.setex(self.hostname, self.location, 86400)
-			            return(self.location)
+                                try:
+                                    #print("Setting key for %s and val %s" % (self.hostname,self.location))
+                                    r.setex(self.hostname, self.location, 86400)
+                                    return(self.location)
 
-	                        except:
-				    loglib(self.logfile,"ERROR: Error writing to Redis under Check_Redis_GangliaRest:redis_lookup")
-			            exit(1)
+                                except:
+                                    loglib(self.logfile,"ERROR: Error writing to Redis under Check_Redis_GangliaRest:redis_lookup")
+                                exit(1)
 
 		            else:
 			        #loglib(self.logfile,"ERROR: Unable to find requested host in rrdtree under Check_Redis_GangliaRest:redis_lookup")
