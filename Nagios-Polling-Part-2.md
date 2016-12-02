@@ -19,6 +19,7 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
 
 
         def redis_lookup(self):
+            ''' Here we perform the lookup and cache insertion '''
 
             print("Looking up %s" % self.hostname)
 
