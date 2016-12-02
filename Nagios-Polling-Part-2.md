@@ -87,8 +87,8 @@ Ok, so with our new class that handles our Redis work, we need to adjust our ori
         self.req = req+'.rrd'
 
         loglib(logfile,'REQUEST: request for metric %s on node %s' % (self.req,self.node))
-
-	locateDir = Check_Redis_GangliaRest(self.node)
+ 
+        locateDir = Check_Redis_GangliaRest(self.node)
         self.hostLocation = locateDir.redis_lookup()
         self.metric = [i for i in os.listdir(self.hostLocation) if i == self.req]
 
