@@ -76,3 +76,6 @@ To recap, when a request arrives that appears as:  http://my_gweb:8659/node/my_h
 k=webapp1 v='/var/lib/ganglia/rrds/webapp_cluster/webapp1'
 
 Knowing the above, my app can then go right to the path defined in the value. This provided a speed up of 5x to 10x, from observed behavior. I cache the location in Redis for 86400, or one day to allow dynamic hosts to come and go as they are spun up or down, and to prevent stale entries. This can be adjusted of course as needed.  
+
+Ok, so with our new class that handles our Redis work, we need to adjust our original GangliaRest program to stop simply tearing thru the filesystem and instead call the new class to handle searching.  
+
