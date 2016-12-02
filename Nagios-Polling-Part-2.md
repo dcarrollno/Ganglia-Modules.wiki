@@ -1,4 +1,4 @@
-[See Part 1 if you arrived here without reading it]  
+[See Part 1 if you arrived here without reading it](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-API:-Nagios-Polling)
 
 After completing the first pass of the project to expose Ganglia metrics via HTTP calls, I wondered whether it might scale to a level we required. The ease of use to integrate it into existing monitoring and new possibilities it offered meant it was becoming more popular to utilize. I am unsure how the web.py module will scale and I may need to consider fronting this with Apache. Time will tell.  While considering other bottlenecks I could improve I figured the easiest to address was to limit the directory and file scanning that happens while searching for the correct host and metric across the rrd tree. 
 
@@ -76,4 +76,3 @@ To recap, when a request arrives that appears as:  http://<my gweb:8659/node/<ho
 k=webapp1 v='/var/lib/ganglia/rrds/webapp_cluster/'
 
 Knowing the above, my app can then go right to the path defined in the value. This provided a speed up of 5x to 10x, from observed behavior. I cache the location in Redis for 86400, or one day to allow dynamic hosts to come and go as they are spun up or down, and to prevent stale entries. This can be adjusted of course as needed.  
-
