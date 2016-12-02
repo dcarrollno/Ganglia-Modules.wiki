@@ -41,15 +41,15 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
                 try:
                     for dirName, subdirList, fileList in os.walk(self.rootDir):
                         for host in subdirList:
-			    ''' We have to account for hosts that were named fqdn
-			        or simply by hostname, or we will fail to locate '''
+                            ''' We have to account for hosts that were named fqdn
+                                or simply by hostname, or we will fail to locate '''
                             if host.startswith(self.hostname):
-			        self.hostname = host	# reset the host to the correct name on fs
-			        #loglib(self.logfile,"INFO: Host being set as %s" % self.hostname)
-		                self.location = os.path.abspath(dirName+'/'+self.hostname)
-
-			        ''' Now we need to add to our Redis cache with a TTL of one day
-				    to account for transitory systems like VM's that spin down '''
+                                self.hostname = host	# reset the host to the correct name on fs
+                                #loglib(self.logfile,"INFO: Host being set as %s" % self.hostname)
+                                self.location = os.path.abspath(dirName+'/'+self.hostname)
+         
+                                ''' Now we need to add to our Redis cache with a TTL of one day
+                                    to account for transitory systems like VM's that spin down '''
 			        try:
 			            #print("Setting key for %s and val %s" % (self.hostname,self.location))
 			            r.setex(self.hostname, self.location, 86400)
