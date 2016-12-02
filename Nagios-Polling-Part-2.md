@@ -77,5 +77,46 @@ k=webapp1 v='/var/lib/ganglia/rrds/webapp_cluster/webapp1'
 
 Knowing the above, my app can then go right to the path defined in the value. This provided a speed up of 5x to 10x, from observed behavior. I cache the location in Redis for 86400, or one day to allow dynamic hosts to come and go as they are spun up or down, and to prevent stale entries. This can be adjusted of course as needed.  
 
-Ok, so with our new class that handles our Redis work, we need to adjust our original GangliaRest program to stop simply tearing thru the filesystem and instead call the new class to handle searching.  
+Ok, so with our new class that handles our Redis work, we need to adjust our original GangliaRest program to stop simply tearing thru the filesystem and instead call the new class to handle searching. In our original code we had a method called locate_file which handled the less efficient lookup. We're going to ignore that method by adjusting our GET method a bit. Our GET method should look something more like:
 
+    def GET(self,node='None',req='None'):
+        ''' pass metric req list to get_metric_value '''
+
+        self.metric_list = []
+        self.node = node
+        self.req = req+'.rrd'
+
+        loglib(logfile,'REQUEST: request for metric %s on node %s' % (self.req,self.node))
+
+	locateDir = Check_Redis_GangliaRest(self.node)
+        self.hostLocation = locateDir.redis_lookup()
+        self.metric = [i for i in os.listdir(self.hostLocation) if i == self.req]
+
+        #loglib(logfile,'INFO: Found location as %s' % self.hostLocation)
+        #loglib(logfile,'INFO: Checking metric %s' % self.metric)
+
+        GetMetric.reqsCount +=1
+
+        self.metric_list.append(self.req)
+
+        #loglib(logfile,'Appending %s to metric_list' % self.metric)
+        #loglib(logfile,'Sending %s and %s to gmv' % (self.hostLocation,self.metric_list))
+
+        ans = gmv.GetMetricValue(self.hostLocation,self.metric_list)
+
+        try:
+            for k,v in ans.to_sort.items():
+                print k,v
+                loglib(logfile,"RESPONSE: returning value of %s for metric %s" % (k,v))
+                GetMetric.respCount +=1
+        except Exception as e:
+            GetMetric.errorCount +=1
+            print(e)
+            loglib(logfile,"ERROR: Error thrown was %s" % e)
+
+        with open(statefile,'w') as f:
+            f.write("Reqs: %d\n" % GetMetric.reqsCount)
+            f.write("Resp: %d\n" % GetMetric.respCount)
+            f.write("Errs: %d\n" % GetMetric.errorCount)
+
+        return(v)
