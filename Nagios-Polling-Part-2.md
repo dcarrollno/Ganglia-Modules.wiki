@@ -120,3 +120,5 @@ Ok, so with our new class that handles our Redis work, we need to adjust our ori
             f.write("Errs: %d\n" % GetMetric.errorCount)
 
         return(v)
+
+The adjustments center around calling the new class named Check_Redis_GangliaRest. 
