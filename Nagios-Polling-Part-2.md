@@ -29,7 +29,7 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
                 db = 1,
                 password = '############')
 
-	    # Check our cache for host location
+            # Check our cache for host location
             if r.exists(self.hostname):
                 self.location = r.get(self.hostname)
                 loglib(self.logfile,"CACHE HIT: Redis: returning %s in Check_Redis_GangliaRest:redis_lookup" % self.location)
