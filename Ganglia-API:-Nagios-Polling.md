@@ -113,4 +113,6 @@ I finished off the above with a proper chkconfig-formatted init script and we ha
 It should be fairly easy for you to create a class or function to grep for the last_ds value for any metric file passed in.
    
 Download this module and init script [here](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest)
+
+See [part 2 - performance](https://github.com/dcarrollno/Ganglia-Modules/wiki/Nagios-Polling-Part-2)
    
