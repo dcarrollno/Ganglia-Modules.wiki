@@ -24,8 +24,8 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
             print("Looking up %s" % self.hostname)
 
             r = redis.Redis(
-	        host = 'localhost',
-  	        port = 6379,
+                host = 'localhost',
+                port = 6379,
                 db = 1,
                 password = '############')
 
