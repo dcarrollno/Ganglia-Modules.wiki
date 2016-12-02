@@ -73,6 +73,6 @@ As one can see in the above code, this class takes the hostname that was passed 
 
 To recap, when a request arrives that appears as:  http://my_gweb:8659/node/my_hostname/get_metric/load_one we want to take the hostname passed in and locate that buried under /var/lib/ganglia/rrds. As we have hundreds of systems across dozens of clusters, it can take dozens of scans to locate the actual host directory, which we then search all metric files therein to locate the desired metric passed in. So, we employ Redis to house locations in a k,v manner that looks like:
 
-k=webapp1 v='/var/lib/ganglia/rrds/webapp_cluster/'
+k=webapp1 v='/var/lib/ganglia/rrds/webapp_cluster/webapp1'
 
 Knowing the above, my app can then go right to the path defined in the value. This provided a speed up of 5x to 10x, from observed behavior. I cache the location in Redis for 86400, or one day to allow dynamic hosts to come and go as they are spun up or down, and to prevent stale entries. This can be adjusted of course as needed.  
