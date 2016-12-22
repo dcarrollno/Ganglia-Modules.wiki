@@ -61,5 +61,5 @@ The config file, set to live as /etc/GangliaRest.cfg looks like:
 
 The options above can be found scattered around the code examples we've been viewing in the past parts of this article. But, by implementing the config, we could more easily make changes to our implementation as needed. We could also consider making our API public such that other users would not need to edit code to make changes. 
 
-This article was a brief step through what my team has found to be a handy add-on to Ganglia and Nagios. I of course did not illustrate all of the code but that can be found either at python.org's [Pypi](https://pypi.python.org/pypi/gangliarest) or by reviewing it on [Github].(https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest/gangliarest)  
+This article was a brief step through what my team has found to be a handy add-on to Ganglia and Nagios. I of course did not illustrate all of the code but that can be found either at python.org's [Pypi](https://pypi.python.org/pypi/gangliarest) or by reviewing it on [Github](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest/gangliarest).
 
