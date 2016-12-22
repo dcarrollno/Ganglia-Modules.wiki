@@ -170,4 +170,4 @@ When GangliaRest first starts up, it sees the cache is empty and primes it for u
 The image above shows requests and responses matching at around 2 per second. We currently have about 55 metrics being polled with many more planned. 
 
 
-Part III: GangliaRest Indexer
+[Part III: GangliaRest Indexer](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-III)
