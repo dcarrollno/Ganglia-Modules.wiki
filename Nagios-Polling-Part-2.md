@@ -109,11 +109,13 @@ To start, I added a new class to my Redis module in my ganglia_tools package, sp
 
 As one can see in the above code, this class takes the hostname that was passed in on the initial HTTP request, checks the local Redis cache for a key matching that, if found, returns the location of that host within the rrd tree and if fails, scans the filesystem for that directory location, inserts it into Redis for one day, and returns the location back to the main program.  
 
+First however, we needed to handle cases where some hosts are set as a single hostname whereas others are configured as fqdn. We need to search both Redis by key and directory name for either web1.example.com or web1. 
+
 To recap, when a request arrives that appears as:  http://my_gweb:8659/node/my_hostname/get_metric/load_one we want to take the hostname passed in and locate that buried under /var/lib/ganglia/rrds. As we have hundreds of systems across dozens of clusters, it can take dozens of scans to locate the actual host directory, which we then search all metric files therein to locate the desired metric passed in. So, we employ Redis to house locations in a k,v manner that looks like:
 
 k=webapp1 v='/var/lib/ganglia/rrds/webapp_cluster/webapp1'
 
-Knowing the above, my app can then go right to the path defined in the value. This provided a speed up of 5x to 10x, from observed behavior. I cache the location in Redis for 86400, or one day to allow dynamic hosts to come and go as they are spun up or down, and to prevent stale entries. This can be adjusted of course as needed.  
+Knowing the above, my app can then go right to the path defined in the value. This provided a speed up of 5x to 10x, from observed behavior. I cache the location in Redis for 86400 seconds, or one day to allow dynamic hosts to come and go as they are spun up or down, and to prevent stale entries. This can be adjusted of course as needed.  
 
 Ok, so with our new class that handles our Redis work, we need to adjust our original GangliaRest program to stop simply tearing thru the filesystem and instead call the new class to handle searching. In our original code we had a method called locate_file which handled the less efficient lookup. We're going to ignore that method by adjusting our GET method a bit. Our GET method should look something more like:
 
@@ -160,5 +162,7 @@ Ok, so with our new class that handles our Redis work, we need to adjust our ori
         return(v)
 
 The adjustments center around calling the new class named Check_Redis_GangliaRest. You may notice I also am writing out some counts to a state file. I use this to trend how many requests per 30 seconds, how many fails per 30 seconds and how many responses per 30 seconds occur across GangliaRest. This should help me identify any issues around failures or volume.  I also log output to a log for debugging.  
+
+
 
 This was a fun project that turned into a fairly useful tool for my team. It's simple to use, opens a ton of new possibilities for integrating alert monitoring with performance trending monitoring and provides significantly more insight for the team into operations. My intent in sharing here is to provide some tips and hints for others in the community. 
