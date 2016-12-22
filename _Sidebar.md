@@ -15,6 +15,7 @@
   * [GangliaRest Part I - Web](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-I)
   * [GangliaRest Part II - Redis](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-2)
   * [GangliaRest Part III - Indexer](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-III)
+  * [GangliaRest Part IV - Options](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-IV---Options)
 
 **Metric Modules**
   * [Apache Traffic Server](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Apache-Traffic-Server-Metrics)
