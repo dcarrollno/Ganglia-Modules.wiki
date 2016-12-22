@@ -36,7 +36,49 @@ Implementing the web app began with a new class.
 
             loglib(cfg.logfile,"INFO: Started GangliaRest on IP %s and port %s" % (self.host,self.port))
 
+The GET request is handled by a GET class which handles some housework like appending .rrd to the requested metric before the search kicks off. I first began writing a class to search the filesystem by walking the RRDtree and searching for a regex match on the requested node. Once located, I would set the location of the node within the RRDtree as a variable and go search for a matching metric file. Once that metric was located I would need to extract the RRD metric data. To do this I use the subprocess module and run rrdtool.
 
+    class GetMetricValue(object):
+        ''' Here we look up the value of the metric that passed the expiration test. '''
+
+
+        def __init__(self,nodepath,activeList):
+            ''' constructor '''
+
+            self.nodepath = nodepath
+            self.activeList = activeList
+            logfile = 'None' # override with instance attribute
+
+
+            # Store metric values in a dict so we can sort next by top5
+            self.to_sort = {}
+
+            for self.metric in self.activeList:
+                #loglib(cfg.logfile,"INFO: Checking metric %s located at %s" % (self.metric,self.nodepath))
+                cmd3 = ' | grep "last_ds"'
+                newcmd = '/usr/bin/rrdtool info '+ self.nodepath+'/'+self.metric + cmd3
+                # Get last_ds and file name from rrdtool for each api_https metric
+                p1 = Popen(newcmd, shell=True, stdin=PIPE, stdout=PIPE, stderr=STDOUT, close_fds=True)
+                output1 = p1.stdout.read()
+
+                try:
+                    self.lastds,self.val = output1.split('=')
+                    self.val = self.val.replace('"','').strip()
+
+                    if isinstance(self.val, int):
+                        self.val = int(self.val)
+                    if isinstance(self.val, float):
+                        self.val = float(self.val)
+
+                    self.to_sort[self.metric]=self.val
+                    #print("Metric %s has a value of %s" % (self.metric,self.val))
+                    loglib(logfile,'INFO: LastDS for %s is %s' % (self.metric,self.val))
+
+                except Exception as e:
+                    loglib(logfile,'ERROR: Unable to get last ds for metric %s. Error thrown was %s' %(self.metric,e))
+                    #print e
+                    #print("Unable to get last ds for metric %s" % self.metric)
+	            continue
 
 
    
