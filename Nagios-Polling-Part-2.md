@@ -163,6 +163,6 @@ Ok, so with our new class that handles our Redis work, we need to adjust our ori
 
 The adjustments center around calling the new class named Check_Redis_GangliaRest. You may notice I also am writing out some counts to a state file. I use this to trend how many requests per 30 seconds, how many fails per 30 seconds and how many responses per 30 seconds occur across GangliaRest. This should help me identify any issues around failures or volume.  I also log output to a log for debugging.  
 
-
+![ganglia_api](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/api_stats.jpg)
 
 This was a fun project that turned into a fairly useful tool for my team. It's simple to use, opens a ton of new possibilities for integrating alert monitoring with performance trending monitoring and provides significantly more insight for the team into operations. My intent in sharing here is to provide some tips and hints for others in the community. 
