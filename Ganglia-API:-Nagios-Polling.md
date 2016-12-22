@@ -80,6 +80,12 @@ The GET request is handled by a GET class which handles some housework like appe
                     #print("Unable to get last ds for metric %s" % self.metric)
 	            continue
 
+With the above, we extract the current metric value, convert it to either float or uint as needed and return the result back to our calling class method. We then increment a counter for a successful metric retrieval that I use in Ganglia to trend the load on my API app. The resulting metric was returned to the requestor with a simple value represented.  Easy. 
+
+But, what might happen if my team really found this useful and began loading it up? I started thinking of all those filesystem scans for incoming API requests and wondered whether it would make sense to cache some of this. Turns out, I already had a local Redis server on my Gweb host that serviced my Dynamic Metrics package. What if I walked the filesystem for new API requests and cached the location in Redis so the next time Nagios polled for that node and metric, Redis could tell my app right where to find the metric file? That workflow should look something like:
+
+- incoming API request is parsed and handed to 
+
 
    
 Download this module and init script [here](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest)
