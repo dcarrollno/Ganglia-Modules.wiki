@@ -13,7 +13,7 @@
 
 **GangliaRest API**
   * [GangliaRest Part I - Web](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-API:-Nagios-Polling)
-  * [GangliaRest Part II - Redis](https://github.com/dcarrollno/Ganglia-Modules/wiki/Nagios-Polling-Part-2)
+  * [GangliaRest Part II - Redis](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-2)
   * [GangliaRest Part III - Indexer](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-III)
 
 **Metric Modules**
