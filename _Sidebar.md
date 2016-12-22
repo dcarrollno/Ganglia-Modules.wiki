@@ -14,7 +14,7 @@
 **GangliaRest API**
   * [GangliaRest Part I](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-API:-Nagios-Polling)
   * [GangliaRest Part II](https://github.com/dcarrollno/Ganglia-Modules/wiki/Nagios-Polling-Part-2)
-  * [GangliaRest Part III]
+  * [GangliaRest Part III](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-III)
 
 **Metric Modules**
   * [Apache Traffic Server](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Apache-Traffic-Server-Metrics)
