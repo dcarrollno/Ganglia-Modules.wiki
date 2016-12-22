@@ -62,7 +62,7 @@ Let's take a look at the BackgroundIndexer class.
 
                 time.sleep(self.interval)
 
-
+The BackgroundIndexer class is responsible for launching and sitting around waiting to index but checks in every 60 seconds to see if it should index. It's like having your kid in the backseat asking every 60 seconds "Are we there yet?" There are two instances when the BackgroundIndexer determines it is time to index - when the cache is not primed and when the timer tells it to. In both cases, the GangliaIndexer class is called to index. 
 
 
     class GangliaIndexer(object):
@@ -116,3 +116,7 @@ Let's take a look at the BackgroundIndexer class.
                 stat = False
 
         return(stat)  # in case we want a return status
+
+The Indexer is simple. In a new thread, go off and scan the RRDtree looking for node directories and inject their locations into Redis. In this manner we can either have a lower TTL set on our cache or just be assured most if not all nodes will be cached. 
+
+[Part IV: Options]
