@@ -1,6 +1,6 @@
 **Ganglia API: Nagios Polling**
 
-Note: If you want to skip my article and examples on GangliaRest and just install it, you can run pip install [gangliarest] (https://pypi.python.org/pypi/gangliarest) under Python 2.6 or 2.7. The supporting files are written really for CentOS/RHEL 6.x but you can modify things as you need. To view the package [source](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest)
+Note: If you want to skip my article and examples on GangliaRest and just install it, you can run pip install [gangliarest] (https://pypi.python.org/pypi/gangliarest) under Python 2.6 or 2.7. The supporting files are written really for CentOS/RHEL 6.x but you can modify things as you need. View the package [source](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest)
 
 Ganglia is great for trending metrics over time but with a little creativity one can extend it to do many other things. One of these we use is to integrate Ganglia metrics into some select Nagios alerting. Now, there are other ways to allow Nagios to access and use Ganglia metric values, but for this particular method, I wanted a clean API that would expose metrics on demand to not only our remote Nagios system but also to any scripts or other means my team may come up with.
 
@@ -92,7 +92,6 @@ But, what might happen if my team really found this useful and began loading it 
 - On cache miss, walk the filesystem and find the node and metric and cache the location.
 
 In the next section we'll look at this search class.
-
 
 See [part 2 - improving performance](https://github.com/dcarrollno/Ganglia-Modules/wiki/Nagios-Polling-Part-2)
    
