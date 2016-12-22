@@ -119,4 +119,4 @@ The BackgroundIndexer class is responsible for launching and sitting around wait
 
 The Indexer is simple. In a new thread, go off and scan the RRDtree looking for node directories and inject their locations into Redis. In this manner we can either have a lower TTL set on our cache or just be assured most if not all nodes will be cached. 
 
-[Part IV: Options]
+[Part IV: Options](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-IV---Options)
