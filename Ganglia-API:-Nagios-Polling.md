@@ -84,8 +84,11 @@ With the above, we extract the current metric value, convert it to either float 
 
 But, what might happen if my team really found this useful and began loading it up? I started thinking of all those filesystem scans for incoming API requests and wondered whether it would make sense to cache some of this. Turns out, I already had a local Redis server on my Gweb host that serviced my Dynamic Metrics package. What if I walked the filesystem for new API requests and cached the location in Redis so the next time Nagios polled for that node and metric, Redis could tell my app right where to find the metric file? That workflow should look something like:
 
-- incoming API request is parsed and handed to 
+- incoming API request is parsed and handed to our search class
+- Should check to ensure Redis is available and query for node as key
+- On cache miss, walk the filesystem and find the node and metric and cache the location.
 
+In the next section we'll look at this search class.
 
    
 Download this module and init script [here](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest)
