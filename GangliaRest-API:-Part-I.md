@@ -93,5 +93,5 @@ But, what might happen if my team really found this useful and began loading it 
 
 In the next section we'll look at this search class.
 
-See [part 2 - improving performance](https://github.com/dcarrollno/Ganglia-Modules/wiki/Nagios-Polling-Part-2)
+See [part 2 - improving performance](https://github.com/dcarrollno/Ganglia-Modules/wiki/GangliaRest-API:-Part-2)
    
