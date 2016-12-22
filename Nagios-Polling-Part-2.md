@@ -163,6 +163,11 @@ Ok, so with our new class that handles our Redis work, we need to adjust our ori
 
 The adjustments center around calling the new class named Check_Redis_GangliaRest. You may notice I also am writing out some counts to a state file. I use this to trend how many requests per 30 seconds, how many fails per 30 seconds and how many responses per 30 seconds occur across GangliaRest. This should help me identify any issues around failures or volume.  I also log output to a log for debugging.  
 
+When GangliaRest first starts up, it sees the cache is empty and primes it for us by running an indexing on our rrdtree. In the next section we will discuss the quick indexer I put together to help with performance. 
+
 ![ganglia_api](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/api_stats.jpg)
 
-This was a fun project that turned into a fairly useful tool for my team. It's simple to use, opens a ton of new possibilities for integrating alert monitoring with performance trending monitoring and provides significantly more insight for the team into operations. My intent in sharing here is to provide some tips and hints for others in the community. 
+The image above shows requests and responses matching at around 2 per second. We currently have about 55 metrics being polled with many more planned. 
+
+
+Part III: GangliaRest Indexer
