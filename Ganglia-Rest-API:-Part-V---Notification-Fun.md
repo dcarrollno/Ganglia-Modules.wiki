@@ -79,7 +79,7 @@ To start, we need a program that runs on your laptop and can query your GangliaR
                 for metric,threshold in each.items():
 	            poller(node,metric,threshold)
 
-The above should be obvious for the most part.  The toMonitor dict contains our nodes, metrics and thresholds we want to use for our desktop notification monitor. Adjust these as needed.  
+The above should be obvious for the most part.  The toMonitor dict contains our nodes, metrics and thresholds we want to use for our desktop notification monitor. Adjust these as needed.   Our URL call is in the proper format for GangliaRest using the node and get_metric parameters. 
 
 Save this program in your home directory, and chmod 751 on it. 
 
