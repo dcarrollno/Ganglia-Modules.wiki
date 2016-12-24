@@ -31,7 +31,7 @@ To start, we need a program that runs on your laptop and can query your GangliaR
             Change the alert wording as needed '''
 
         #cmd='/usr/local/bin/wget -qO- http://netwatch.nanigans.com:8653/node/'+nodeToCheck+'/get_metric/'+metric
-        cmd='/usr/bin/curl -S -s http://netwatch.nanigans.com:8653/node/'+nodeToCheck+'/get_metric/'+metric
+        cmd='/usr/bin/curl -S -s http://gweb.example.com:8653/node/'+nodeToCheck+'/get_metric/'+metric
         alert_txt = 'Load Alert'
 
         try:
