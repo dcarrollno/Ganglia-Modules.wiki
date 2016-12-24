@@ -63,3 +63,4 @@ The options above can be found scattered around the code examples we've been vie
 
 This article was a brief step through what my team has found to be a handy add-on to Ganglia and Nagios. I of course did not illustrate all of the code but that can be found either at python.org's [Pypi](https://pypi.python.org/pypi/gangliarest) or by reviewing it on [Github](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest/gangliarest).
 
+Next: [Fun example using OSX Desktop Noticiations](https://github.com/dcarrollno/Ganglia-Modules/wiki/Ganglia-Rest-API:-Part-V---Notification-Fun)
