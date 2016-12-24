@@ -1,6 +1,8 @@
 **GangliaRest - Notifications**
 With GangliaRest running and exposing our Ganglia metrics via HTTP, we can demonstrate a practical use if you are working with OSX on your laptop. Let's say your team is responsible for monitoring the performance of systems and you want to customize some notifications outside of your normal Nagios platform. In this case perhaps what we would like to do is have OSX notifications pop up when servers meet a specific threshold for a specific metric. This would work much like the "breaking news" alerts that are popular and throw a badge or banner on your screen. 
 
+![osx_notifier](https://github.com/dcarrollno/Ganglia-Modules/blob/master/images/notify.jpg)
+
 To start, we need a program that runs on your laptop and can query your GangliaRest API. This program will use either CURL or WGET, depending upon which you prefer and will work off a a defined configuration of node, metric to query and threshold we set to alert upon.  Let's take a look at an example. Create the following file in your home directory and name this osx_notify.py. 
 
     #!/usr/bin/env python
