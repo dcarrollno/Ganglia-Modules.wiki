@@ -118,4 +118,4 @@ To activate this you will need to load it by running the command launchctl load 
 
 Of course, you can maintain the program in Puppet and different admins can monitor different metrics or nodes as needed.  
 
-This has been a simple example of a fun but possibly practical little project around GangliaRest. To view the raw files, please visit here.
+This has been a simple example of a fun but possibly practical little project around GangliaRest. To view the raw files, please visit [here](https://github.com/dcarrollno/Ganglia-Modules/tree/master/GangliaRest/gangliarest_notifier).
