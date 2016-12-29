@@ -39,8 +39,29 @@ numMetrics: This setting controls how many dynamic metrics per metric we want to
 The last section defines our dynamic metrics. The format is particular and you must follow that. The [Cluster] line defines the cluster you want to check for dynamic metrics. For example, let's say I wanted to include my web and db clusters for dynamic metrics around swapping processes.  If my DB cluster was named well, DB-Cluster, and my web cluster was named Web-Cluster, my configuration would start with:
 
 [Cluster_DB-Cluster]
-
+;
 [Cluster_Web-Cluster]
+;
+
+Above, we define two clusters where we want to sweep for dynamic metrics.  The next step is to identify the metrics we want to use. DynamicGraph will look for matches starting from the left side of the metric name. So, in our previous example if I am dynamically sending metrics such as swapping_mysql-server and swapping_sshd (or swapping_whatever_the_process_is) then we can simply configure our first metric as swapping_. To add that to both clusters we would amend the config to look like:
+
+[Cluster_DB-Cluster]
+metrics=swapping_
+;
+[Cluster_Web-Cluster]
+metrics=swapping_
+
+Now, let's say we had a module we wrote for our web servers that counts page visits every 60 seconds and submits the metrics as pagecounts_index for our index.html file. We would add that metric to just our Web-Cluster so that it looks like:
+
+[Cluster_DB-Cluster]
+metrics=swapping_
+;
+[Cluster_Web-Cluster]
+metrics=swapping_,pagecounts
+
+Get the idea? The metrics are parsed in a comma-separated manner so just be sure to add commas. Your DynamicGraph configuration may look more like my own with dozens of clusters and dozens of metrics listed over time.
+
+With our configuration completed, go ahead and start up DynamicGraph by running 'service DynamicGraph start'. DynamicGraph should background, drop a pidfile into /var/run and begin processing based upon your configuration. If you see any immediate errors, check your config file otherwise, you can tail -f /var/log/DynamicGraph.log for more info on what DynamicGraph is doing.  I've left plenty of log calls and print statements disabled in the code in case you need to add more for debugging.
 
 
 
