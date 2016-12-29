@@ -16,4 +16,6 @@ What began as a fun challenge resulted over time in a very useful extension of G
 
 This post offers some hints about how I went about tweaking Ganglia to offer more for my team than trending. I include some code snippets but leave to the reader to create their own solution.  You can now install [Ganglia DynamicGraph](https://pypi.python.org/pypi/ganglia-dyngraph) from Python Org's [PyPi repository](http://pypi.python.org/pypi) or review my [source](https://github.com/dcarrollno/Ganglia-Modules/tree/master/Ganglia-DynGraph/ganglia-dyngraph). Installing is very easy: 'pip install ganglia-dyngraph'
 
+To begin, let's look at an example of dynamic graph usage from the gmond side of things. 
+
 [Part I: Dealing With High Volume Access-Logs](https://github.com/dcarrollno/Ganglia-Modules/wiki/Part-I-Dealing-With-High-Volume-Access-Logs)
